@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head><script src="appmaker_bridge.js"></script>
+  <meta charset="UTF-8" />
+  <script>try{var _s=JSON.parse(localStorage.getItem("smart_tools_dir_settings_v1")||"{}");var _d=_s.theme?_s.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",_d)}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دليل الأدوات والمواقع الذكي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-glass: rgba(255, 255, 255, 0.94);
+      --bg-muted: #f1f5f9;
+      --bg-muted-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-body: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-soft: rgba(99, 102, 241, 0.12);
+      --brand-text: #4f46e5;
+      --emerald: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-text: #047857;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-text: #b45309;
+      --rose: #e11d48;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --rose-text: #e11d48;
+      --sky: #0ea5e9;
+      --sky-soft: rgba(14, 165, 233, 0.12);
+      --sky-text: #0284c7;
+      --purple: #9333ea;
+      --purple-soft: rgba(168, 85, 247, 0.12);
+      --purple-text: #9333ea;
+      --violet-soft: rgba(139, 92, 246, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    html.dark {
+      --bg-page: #020617;
+      --bg-card: #0f172a;
+      --bg-card-glass: rgba(15, 23, 42, 0.94);
+      --bg-muted: #1e293b;
+      --bg-muted-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --brand-text: #818cf8;
+      --emerald-text: #34d399;
+      --amber-text: #fbbf24;
+      --rose-text: #fb7185;
+      --sky-text: #38bdf8;
+      --purple-text: #c084fc;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { line-height: 1.5; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-page); color: var(--text-main);
+      -webkit-font-smoothing: antialiased; transition: background-color 0.2s, color 0.2s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; cursor: pointer; padding: 0; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4, p, pre, ul, ol { margin: 0; }
+    ul { list-style: none; padding: 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 0; }
+
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    @keyframes fadeInScale { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-modal { animation: fadeInScale 0.2s ease-out forwards; }
+    @keyframes slideUpToast { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-toast { animation: slideUpToast 0.25s ease-out forwards; }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg-card-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { max-width: 72rem; margin: 0 auto; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand-box { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .brand-logo {
+      width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; flex-shrink: 0;
+      background: linear-gradient(135deg, #6366f1, #9333ea); color: #fff;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 800; line-height: 1.25; }
+    .brand-sub { display: none; font-size: 0.75rem; color: var(--text-muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .icon-btn {
+      padding: 0.55rem; border-radius: 0.75rem; background: var(--bg-muted); color: var(--text-main);
+      display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-muted-hover); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.6rem 1rem; border-radius: 0.75rem; background: var(--brand); color: #fff;
+      font-weight: 700; font-size: 0.875rem; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-muted {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.9rem; border-radius: 0.75rem; background: var(--bg-muted); color: var(--text-main);
+      font-weight: 700; font-size: 0.85rem; transition: background 0.15s;
+    }
+    .btn-muted:hover { background: var(--bg-muted-hover); }
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.9rem; border-radius: 0.75rem; background: var(--rose); color: #fff; font-weight: 700; font-size: 0.85rem;
+    }
+    .btn-emerald {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.6rem 1rem; border-radius: 0.75rem; background: var(--emerald); color: #fff; font-weight: 700; font-size: 0.875rem;
+    }
+    .btn-sky {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.6rem 1rem; border-radius: 0.75rem; background: var(--sky); color: #fff; font-weight: 700; font-size: 0.875rem;
+    }
+
+    .app-main { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 7.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .home-tile {
+      text-align: right; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 0.25rem; transition: border-color 0.15s, transform 0.1s;
+    }
+    .home-tile:hover { border-color: rgba(99, 102, 241, 0.5); }
+    .home-tile:active { transform: scale(0.98); }
+    .home-tile-icon { font-size: 1.5rem; line-height: 1.2; }
+    .home-tile-title { font-size: 1rem; font-weight: 800; }
+    .home-tile-desc { font-size: 0.75rem; color: var(--text-muted); }
+    .home-tile-count { font-size: 0.875rem; font-weight: 800; color: var(--brand-text); }
+
+    .banner {
+      grid-column: 1 / -1; text-align: right; padding: 0.85rem 1rem; border-radius: 1rem;
+      font-size: 0.875rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .banner-amber { background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .banner-emerald { background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .banner-sky { background: var(--sky-soft); border: 1px solid rgba(14, 165, 233, 0.35); }
+    .banner-violet { background: var(--violet-soft); border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 0.9rem 1rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .section-bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .section-title { font-size: 1rem; font-weight: 800; }
+    .filters-row { display: flex; flex-direction: column; gap: 0.75rem; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-icon { position: absolute; inset-block: 0; right: 0.85rem; display: flex; align-items: center; color: var(--text-muted); pointer-events: none; }
+    .search-clear { position: absolute; inset-block: 0; left: 0.75rem; display: flex; align-items: center; color: var(--text-muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 0.6rem 0.85rem; border-radius: 0.75rem;
+      background: var(--bg-muted); border: 1px solid var(--border-strong);
+      font-size: 0.875rem; outline: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--brand); background: var(--bg-card); }
+    .search-input { padding-right: 2.75rem; padding-left: 2.25rem; border-color: transparent; }
+    .textarea { resize: none; }
+
+    .controls-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .filter-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.5rem 0.75rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-muted); color: var(--text-body);
+    }
+    .filter-chip.active { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-text); }
+    .filter-chip.active-brand { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-text); }
+    .filter-select {
+      padding: 0.5rem 0.7rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-muted); color: var(--text-main); outline: none;
+    }
+    .view-switcher { display: flex; align-items: center; background: var(--bg-muted); padding: 0.22rem; border-radius: 0.75rem; margin-right: auto; gap: 0.15rem; }
+    .view-btn { padding: 0.4rem 0.55rem; border-radius: 0.55rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; }
+    .view-btn.active { background: var(--bg-card); color: var(--brand-text); box-shadow: var(--shadow-sm); }
+
+    .pills-row { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; padding-top: 0.2rem; }
+    .cat-pill {
+      padding: 0.4rem 0.85rem; border-radius: 0.75rem; font-size: 0.8rem;
+      white-space: nowrap; background: var(--bg-muted); color: var(--text-body); font-weight: 600; transition: all 0.15s;
+    }
+    .cat-pill.active { background: var(--text-main); color: var(--bg-page); font-weight: 700; }
+    .cat-pill-add {
+      padding: 0.4rem 0.85rem; border-radius: 0.75rem; font-size: 0.8rem; white-space: nowrap;
+      font-weight: 700; border: 1px dashed rgba(99, 102, 241, 0.6); color: var(--brand-text);
+    }
+
+    .tools-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .tools-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .tools-accordion { display: flex; flex-direction: column; gap: 0.85rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+
+    /* ================= القوائم القابلة للطي (Accordion) ================= */
+    .acc-group {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .acc-header {
+      width: 100%; padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; font-size: 0.95rem; background: var(--bg-card); cursor: pointer;
+    }
+    .acc-header:hover { background: var(--bg-muted); }
+    .acc-chevron { transition: transform 0.2s; font-size: 0.8rem; color: var(--text-muted); }
+    .acc-group.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 0.85rem; border-top: 1px solid var(--border); background: var(--bg-page); }
+    .acc-group.open .acc-body { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: rgba(99, 102, 241, 0.45); box-shadow: var(--shadow-md); }
+    .card.is-pinned { border-color: rgba(245, 158, 11, 0.5); }
+    .card.is-selected, .list-row.is-selected { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+
+    .list-row {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 0.85rem; padding: 0.85rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .list-row:hover { border-color: rgba(99, 102, 241, 0.45); }
+    .list-row.is-pinned { border-color: rgba(245, 158, 11, 0.5); }
+
+    .favicon-box {
+      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.14));
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-weight: 800; color: var(--brand-text);
+    }
+    .favicon-sm { width: 2.4rem; height: 2.4rem; }
+    .favicon-box img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+
+    .badge { display: inline-flex; align-items: center; padding: 0.15rem 0.5rem; border-radius: 0.45rem; font-size: 0.7rem; font-weight: 700; }
+    .badge-brand { background: var(--brand-soft); color: var(--brand-text); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple-text); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-text); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-text); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose-text); border: 1px solid rgba(244, 63, 94, 0.25); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky-text); }
+    .badge-muted { background: var(--bg-muted); color: var(--text-body); }
+
+    .tag-btn { padding: 0.18rem 0.5rem; border-radius: 0.45rem; font-size: 0.7rem; font-weight: 600; background: var(--bg-muted); color: var(--text-body); }
+    .tag-btn:hover { background: var(--brand-soft); color: var(--brand-text); }
+
+    .act-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.4rem 0.65rem; border-radius: 0.55rem; font-size: 0.75rem; font-weight: 700;
+      background: var(--bg-muted); color: var(--text-main); transition: background 0.15s;
+    }
+    .act-btn:hover { background: var(--bg-muted-hover); }
+    .act-emerald { background: var(--emerald-soft); color: var(--emerald-text); }
+    .act-sky { background: var(--sky-soft); color: var(--sky-text); }
+    .act-amber { background: var(--amber-soft); color: var(--amber-text); }
+    .act-rose { background: var(--rose-soft); color: var(--rose-text); border: 1px solid rgba(244, 63, 94, 0.25); }
+    .act-rose:hover { background: var(--rose); color: #fff; }
+    .act-brand { background: var(--brand); color: #fff; }
+
+    .note-box { padding: 0.65rem; border-radius: 0.75rem; font-size: 0.78rem; line-height: 1.6; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.25); color: var(--amber-text); }
+    .snippet-box {
+      padding: 0.55rem 0.65rem; border-radius: 0.65rem; background: var(--bg-muted);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .snippet-code {
+      font-size: 0.75rem; color: var(--text-body); white-space: pre-wrap; word-break: break-word;
+      max-height: 4.5rem; overflow: hidden;
+    }
+    .empty-state { text-align: center; padding: 3.5rem 1.25rem; background: var(--bg-card); border: 1px dashed var(--border-strong); border-radius: 1rem; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; z-index: 30;
+      background: var(--bg-card-glass); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      padding: 0 0.25rem env(safe-area-inset-bottom, 0px);
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.5rem 0; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .nav-item.active { color: var(--brand-text); }
+    .nav-fab {
+      margin: -1.25rem auto 0; width: 3.4rem; height: 3.4rem; border-radius: 1rem;
+      background: var(--brand); color: #fff; font-size: 1.8rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .floating-bar {
+      position: fixed; bottom: 5.5rem; inset-inline: 0.75rem; z-index: 35;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.75rem 1rem; border-radius: 1rem;
+      background: var(--bg-card); color: var(--text-main); border: 2px solid var(--brand); box-shadow: var(--shadow-lg);
+      font-size: 0.85rem; font-weight: 700;
+    }
+
+    /* ================= زر العودة للأعلى العائم ================= */
+    .scroll-top-btn {
+      position: fixed; bottom: 5.25rem; left: 1rem; z-index: 32;
+      width: 2.75rem; height: 2.75rem; border-radius: 999px;
+      background: var(--brand); color: #fff; font-size: 1.15rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+      transform: translateY(12px); transition: opacity 0.2s, transform 0.2s;
+    }
+    .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.center { align-items: center; padding: 1rem; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      width: 100%; max-height: 92vh; border-radius: 1.5rem 1.5rem 0 0;
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-box.full { height: 94vh; max-height: 94vh; max-width: 100% !important; border-radius: 1rem 1rem 0 0; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+
+    .toast-container { position: fixed; bottom: 5.5rem; right: 1rem; left: 1rem; z-index: 70; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+    .toast { pointer-events: auto; padding: 0.75rem 1rem; border-radius: 0.75rem; box-shadow: var(--shadow-lg); font-size: 0.875rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .toast-success { background: var(--emerald); color: #fff; }
+    .toast-error { background: var(--rose); color: #fff; }
+    .toast-warning { background: var(--amber); color: #0f172a; }
+    .toast-info { background: var(--text-main); color: var(--bg-page); }
+
+    .flex { display: flex; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; } .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 0.25rem; } .gap-1-5 { gap: 0.4rem; } .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; }
+    .flex-1 { flex: 1; } .min-w-0 { min-width: 0; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+    .text-brand { color: var(--brand-text); } .text-rose { color: var(--rose-text); } .text-amber { color: var(--amber); }
+    .mr-auto { margin-right: auto; } .mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; } .pt-2 { padding-top: 0.5rem; }
+    .border-t { border-top: 1px solid var(--border); }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 1.125rem; } .brand-sub { display: block; }
+      .sm-flex { display: inline-flex !important; } .bottom-nav { display: none; }
+      .app-main { padding-bottom: 4rem; }
+      .toast-container { bottom: 1.25rem; left: auto; width: 21rem; }
+      .floating-bar { bottom: 1.25rem; left: auto; right: 1.25rem; max-width: 44rem; }
+      .scroll-top-btn { bottom: 1.5rem; left: 1.5rem; }
+      .modal-backdrop { align-items: center; padding: 1rem; }
+      .modal-box { max-width: 36rem; border-radius: 1rem; }
+      .modal-box.sm { max-width: 28rem; } .modal-box.lg { max-width: 48rem; }
+      .modal-box.full { width: 94vw; max-width: 72rem !important; height: 90vh; border-radius: 1rem; }
+      .tools-grid, .acc-group.open .acc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-sm-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    }
+    @media (min-width: 768px) { .filters-row { flex-direction: row; align-items: center; } .view-switcher { margin-right: 0; } }
+    @media (min-width: 1024px) {
+      .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tools-grid, .acc-group.open .acc-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .list-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    html.dark .icon-sun { display: block; } html.dark .icon-moon { display: none; }
+    html:not(.dark) .icon-sun { display: none; } html:not(.dark) .icon-moon { display: block; }
+  </style>
+</head>
+
+<body>
+  <!-- ================= الشريط العلوي ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="brand-title">دليل الأدوات والمواقع الذكي</h1>
+          <p class="brand-sub truncate">مواقعك المفيدة وشروحاتها ومقتطفاتك منظمة في مكان واحد</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر" class="icon-btn">
+          <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="openSettingsBtn" type="button" title="الإعدادات والنسخ الاحتياطي" aria-label="الإعدادات والنسخ الاحتياطي" class="icon-btn">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <button id="openAddModalBtn" type="button" class="btn-primary hidden sm-flex">
+          <span>＋ إضافة موقع</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= المحتوى الرئيسي ================= -->
+  <main class="app-main">
+    <section id="homeSearchSection" class="panel">
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input id="homeSearchInput" type="text" placeholder="بحث شامل في كل المواقع، الشروحات، والمقتطفات..." class="input search-input" />
+        <button id="clearHomeSearchBtn" type="button" aria-label="مسح البحث" class="search-clear hidden">✕</button>
+      </div>
+      <div id="homeSearchResults" class="hidden flex flex-col gap-2"></div>
+    </section>
+
+    <section id="homeView" class="home-grid"></section>
+
+    <section id="filtersSection" class="panel hidden">
+      <div class="section-bar">
+        <button id="backHomeBtn" type="button" class="btn-muted">🏠 الرئيسية</button>
+        <h2 id="sectionTitle" class="section-title"></h2>
+        <button id="selectModeBtn" type="button" class="filter-chip mr-auto">☑️ تحديد</button>
+        <select id="sortSelect" aria-label="الفرز" class="filter-select">
+          <option value="new">الأحدث</option>
+          <option value="fav">المفضلة أولاً</option>
+          <option value="rating">الأعلى تقييماً</option>
+          <option value="visits">الأكثر زيارة</option>
+          <option value="visited">آخر زيارة</option>
+          <option value="name">الاسم</option>
+        </select>
+      </div>
+
+      <div id="searchControlsRow" class="filters-row">
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input id="searchInput" type="text" placeholder="ابحث بالاسم، الوصف، الوسوم، الملاحظات، أو المقتطفات..." class="input search-input" />
+          <button id="clearSearchBtn" type="button" aria-label="مسح البحث" class="search-clear hidden">✕</button>
+        </div>
+
+        <div id="toolFiltersGroup" class="controls-wrap">
+          <button id="videoOnlyBtn" type="button" class="filter-chip"><span class="text-rose">▶</span><span>شرح فيديو</span></button>
+          <select id="pricingFilter" aria-label="تصفية حسب السعر" class="filter-select">
+            <option value="all">كل الأسعار</option>
+            <option value="free">مجاني بالكامل</option>
+            <option value="freemium">مجاني بحدود</option>
+            <option value="paid">مدفوعة</option>
+          </select>
+          <select id="statusFilter" aria-label="تصفية حسب التجربة" class="filter-select">
+            <option value="all">كل الحالات</option>
+            <option value="untried">🧪 لم أجربها</option>
+            <option value="tried">✅ جربتها</option>
+            <option value="daily">💎 أستخدمها دائماً</option>
+          </select>
+          <div id="viewSwitcher" class="view-switcher">
+            <button id="viewGridBtn" type="button" title="عرض البطاقات" aria-label="عرض البطاقات" class="view-btn">⊞</button>
+            <button id="viewListBtn" type="button" title="قائمة مضغوطة" aria-label="قائمة مضغوطة" class="view-btn">☰</button>
+            <button id="viewAccBtn" type="button" title="تصنيفات قابلة للطي" aria-label="تصنيفات قابلة للطي" class="view-btn">▤</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="categoryPillsContainer" class="pills-row no-scrollbar"></div>
+
+      <div id="activeTagBar" class="hidden flex items-center gap-2 text-xs">
+        <span class="text-muted">تصفية حسب الوسم:</span>
+        <span id="activeTagName" class="badge badge-brand"></span>
+        <button id="clearTagFilterBtn" type="button" class="text-rose font-bold">إلغاء التصفية</button>
+      </div>
+    </section>
+
+    <section id="toolsContainer" class="tools-grid hidden"></section>
+    <div id="scrollSentinel" class="hidden" style="height:2px;"></div>
+
+    <section id="emptyState" class="empty-state hidden">
+      <h3 id="emptyStateTitle" class="font-extrabold" style="font-size:1.1rem;margin-bottom:0.35rem;">لا توجد مواقع مطابقة</h3>
+      <p id="emptyStateSubtitle" class="text-sm text-muted" style="margin-bottom:1.25rem;">جرّب تغيير كلمات البحث أو أضف موقعاً جديداً إلى دليلك.</p>
+      <div class="flex items-center gap-2" style="justify-content:center;">
+        <button id="resetFiltersBtn" type="button" class="btn-muted hidden">مسح كل الفلاتر</button>
+        <button id="emptyAddBtn" type="button" class="btn-primary">＋ إضافة موقع جديد</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= زر العودة للأعلى العائم ================= -->
+  <button id="scrollTopBtn" type="button" title="العودة للأعلى" aria-label="العودة للأعلى" class="scroll-top-btn">↑</button>
+
+  <!-- ================= الشريط السفلي للهاتف ================= -->
+  <nav id="bottomNav" class="bottom-nav">
+    <button type="button" data-nav="home" class="nav-item"><span style="font-size:1.25rem;line-height:1;">🏠</span>الرئيسية</button>
+    <button type="button" data-nav="all" class="nav-item"><span style="font-size:1.25rem;line-height:1;">🧰</span>المواقع</button>
+    <button type="button" data-nav="add" aria-label="إضافة" class="nav-fab">＋</button>
+    <button type="button" data-nav="videos" class="nav-item"><span style="font-size:1.25rem;line-height:1;">🎬</span>الشروحات</button>
+    <button type="button" data-nav="favorites" class="nav-item"><span style="font-size:1.25rem;line-height:1;">⭐</span>المفضلة</button>
+  </nav>
+
+  <!-- ================= شريط التعديل الجماعي ================= -->
+  <div id="bulkBar" class="floating-bar hidden">
+    <div class="flex items-center gap-2">
+      <span id="bulkCount" class="text-brand font-extrabold">0 محدد</span>
+      <button type="button" id="bulkSelectAll" class="act-btn">تحديد الكل</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-1-5">
+      <select id="bulkCatSelect" aria-label="نقل لتصنيف" class="filter-select" style="padding:0.35rem 0.5rem;font-size:0.75rem;"></select>
+      <button type="button" id="bulkMoveBtn" class="act-btn act-brand">نقل</button>
+      <button type="button" id="bulkArchiveBtn" class="act-btn act-amber">أرشفة</button>
+      <button type="button" id="bulkDeleteBtn" class="act-btn act-rose">حذف</button>
+      <button type="button" id="bulkCancelBtn" class="act-btn">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- ================= شريط المقارنة ================= -->
+  <div id="compareBar" class="floating-bar hidden">
+    <span id="compareCount"></span>
+    <span class="flex gap-2">
+      <button type="button" id="compareGo" class="btn-primary" style="padding:0.35rem 0.75rem;font-size:0.75rem;">قارن</button>
+      <button type="button" id="compareClear" class="btn-muted" style="padding:0.35rem 0.75rem;font-size:0.75rem;">مسح</button>
+    </span>
+  </div>
+
+  <!-- ================= عارض الموقع داخل التطبيق ================= -->
+  <div id="inAppBrowserModal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-box full animate-modal">
+      <div class="modal-head">
+        <div class="min-w-0 flex-1">
+          <h3 id="inAppTitle" class="font-extrabold text-sm truncate">عرض الموقع</h3>
+          <p id="inAppUrlDisplay" class="text-xs text-muted truncate" dir="ltr"></p>
+        </div>
+        <div class="flex items-center gap-1-5 shrink-0">
+          <a id="inAppExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:0.45rem 0.75rem;font-size:0.78rem;">فتح خارجي ↗</a>
+          <button id="closeInAppBtn" type="button" aria-label="إغلاق" class="icon-btn">✕</button>
+        </div>
+      </div>
+      <div class="text-xs text-muted" style="padding:0.45rem 1rem;background:var(--bg-muted);border-bottom:1px solid var(--border);">
+        ملاحظة: بعض المواقع تمنع العرض الداخلي لأسباب أمنية. إذا لم تظهر الصفحة اضغط «فتح خارجي ↗».
+      </div>
+      <iframe id="inAppIframe" src="about:blank" title="عارض الموقع الداخلي" style="width:100%;flex:1;border:0;background:#fff;"></iframe>
+    </div>
+  </div>
+
+  <!-- ================= نافذة إضافة / تعديل موقع ================= -->
+  <div id="toolModal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-box animate-modal">
+      <div class="modal-head">
+        <h2 id="toolModalTitle" class="font-extrabold">إضافة موقع أو أداة جديدة</h2>
+        <button id="closeToolModalBtn" type="button" aria-label="إغلاق" class="icon-btn">✕</button>
+      </div>
+
+      <form id="toolForm" class="modal-body">
+        <input type="hidden" id="toolIdInput" />
+
+        <div>
+          <label for="toolUrlInput" class="label">رابط الموقع <span class="text-rose">*</span></label>
+          <div class="flex gap-2">
+            <input id="toolUrlInput" type="text" dir="ltr" required placeholder="https://www.photopea.com" class="input flex-1" style="text-align:left;" />
+            <button id="fetchMetaBtn" type="button" class="btn-muted shrink-0" title="جلب الاسم والوصف تلقائياً">✨ جلب</button>
+          </div>
+          <p id="fetchMetaStatus" class="hidden text-xs text-brand mt-1 font-bold"></p>
+          <div id="duplicateWarning" class="hidden note-box mt-2 flex items-center justify-between gap-2">
+            <span id="duplicateWarningText">هذا الرابط موجود بالفعل في دليلك!</span>
+            <button id="jumpToDuplicateBtn" type="button" class="act-btn act-amber shrink-0">عرضه</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="toolNameInput" class="label">اسم الموقع أو الأداة <span class="text-rose">*</span></label>
+          <input id="toolNameInput" type="text" required placeholder="مثال: Photopea لتعديل الصور" class="input" />
+        </div>
+
+        <div>
+          <label class="label">تصنيفات إضافية (اختياري)</label>
+          <div id="toolExtraCats" class="flex flex-wrap gap-1-5"></div>
+        </div>
+
+        <div class="grid-sm-2">
+          <div>
+            <label for="toolCategoryInput" class="label">التصنيف</label>
+            <select id="toolCategoryInput" class="select"></select>
+          </div>
+          <div>
+            <label for="toolPricingInput" class="label">حالة الأداة</label>
+            <select id="toolPricingInput" class="select">
+              <option value="free">مجاني بالكامل</option>
+              <option value="freemium">مجاني بحدود</option>
+              <option value="paid">مدفوعة</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="toolDescInput" class="label">الوصف المختصر</label>
+          <textarea id="toolDescInput" rows="2" placeholder="اكتب وصفاً مختصراً يشرح فائدة هذا الموقع..." class="textarea"></textarea>
+        </div>
+
+        <div>
+          <label class="label">الوسوم (Tags)</label>
+          <div id="presetTagsContainer" class="flex flex-wrap gap-1-5" style="margin-bottom:0.5rem;"></div>
+          <input id="toolTagsInput" type="text" placeholder="أضف وسوماً مفصولة بمسافة أو فاصلة مثل: #سريع #مفيد" class="input" />
+        </div>
+
+        <!-- مقتطفات وأوامر جاهزة للنسخ (Snippets / Prompts) -->
+        <div class="panel" style="background:var(--bg-muted);padding:0.85rem;">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-sm">⚡ مقتطفات وأوامر جاهزة للنسخ (Prompts / Snippets)</label>
+            <button id="addSnippetRowBtn" type="button" class="act-btn badge-brand">+ إضافة مقتطف</button>
+          </div>
+          <div id="snippetRowsContainer" class="flex flex-col gap-2"></div>
+        </div>
+
+        <!-- روابط الشروحات -->
+        <div class="panel" style="background:var(--bg-muted);padding:0.85rem;">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-sm">🎬 روابط الشروحات (فيديو يوتيوب أو مقال)</label>
+            <button id="addTutorialRowBtn" type="button" class="act-btn badge-brand">+ إضافة شرح</button>
+          </div>
+          <div id="tutorialRowsContainer" class="flex flex-col gap-2"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="toolStatusInput" class="label">مدى تجربتي لها</label>
+            <select id="toolStatusInput" class="select">
+              <option value="">غير محددة</option>
+              <option value="untried">🧪 لم أجربها</option>
+              <option value="tried">✅ جربتها</option>
+              <option value="daily">💎 أستخدمها دائماً</option>
+            </select>
+          </div>
+          <div>
+            <label for="toolRatingInput" class="label">التقييم</label>
+            <select id="toolRatingInput" class="select">
+              <option value="0">بدون</option>
+              <option value="1">★</option>
+              <option value="2">★★</option>
+              <option value="3">★★★</option>
+              <option value="4">★★★★</option>
+              <option value="5">★★★★★</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="toolAltInput" class="label">بدائل (اختياري)</label>
+          <input id="toolAltInput" type="text" placeholder="مثال: Canva، Figma" class="input" />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="toolRenewInput" class="label">تجدد الحد المجاني</label>
+            <input id="toolRenewInput" type="date" class="input" />
+          </div>
+          <label class="flex items-center gap-2 font-bold text-sm" style="padding-top:1.5rem;">
+            <input type="checkbox" id="toolBrokenInput" /> الرابط معطّل
+          </label>
+        </div>
+
+        <div>
+          <label for="toolStepsInput" class="label">خطوات الاستخدام (خطوة في كل سطر)</label>
+          <textarea id="toolStepsInput" rows="3" class="textarea"></textarea>
+        </div>
+
+        <div>
+          <label for="toolNoteInput" class="label">ملاحظة شخصية (اختياري)</label>
+          <textarea id="toolNoteInput" rows="2" placeholder="مثال: استخدم إيميل مؤقت..." class="textarea"></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <button id="cancelToolModalBtn" type="button" class="btn-muted">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ في الدليل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= نافذة مشغل فيديو يوتيوب ================= -->
+  <div id="videoModal" role="dialog" aria-modal="true" class="modal-backdrop center hidden">
+    <div class="modal-box lg animate-modal" style="background:#0f172a;color:#fff;border-color:#334155;">
+      <div class="modal-head" style="border-color:#1e293b;">
+        <h3 id="videoModalTitle" class="font-bold truncate">شرح الفيديو</h3>
+        <button id="closeVideoModalBtn" type="button" aria-label="إغلاق" class="icon-btn" style="background:#1e293b;color:#cbd5e1;">✕</button>
+      </div>
+      <div style="position:relative;width:100%;padding-top:56.25%;background:#000;">
+        <iframe id="youtubeIframe" style="position:absolute;inset:0;width:100%;height:100%;border:0;" src="" title="مشغل شرح يوتيوب"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2" style="padding:0.85rem 1rem;border-top:1px solid #1e293b;">
+        <p class="text-xs" style="color:#94a3b8;">إذا لم يعمل الفيديو داخل النافذة، افتحه مباشرة:</p>
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-danger">فتح في يوتيوب ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة المشاركة ================= -->
+  <div id="shareModal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-box sm animate-modal">
+      <div class="modal-head">
+        <h2 id="shareModalTitle" class="font-extrabold">مشاركة الأداة</h2>
+        <button id="closeShareModalBtn" type="button" aria-label="إغلاق" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre id="sharePreviewBox" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:0.8rem;padding:0.85rem;border-radius:0.75rem;background:var(--bg-muted);border:1px solid var(--border);max-height:11rem;overflow-y:auto;"></pre>
+        <div class="grid-sm-2">
+          <a id="shareWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald">مشاركة عبر واتساب</a>
+          <a id="shareTelegramLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-sky">مشاركة عبر تيليجرام</a>
+          <button id="shareNativeBtn" type="button" class="btn-primary">تطبيقات الجهاز</button>
+          <button id="shareCopyFormattedBtn" type="button" class="btn-muted">نسخ الرسالة المنسقة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة الإعدادات ================= -->
+  <div id="settingsModal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-box animate-modal">
+      <div class="modal-head">
+        <h2 class="font-extrabold">الإعدادات والنسخ الاحتياطي</h2>
+        <button id="closeSettingsModalBtn" type="button" aria-label="إغلاق" class="icon-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="flex flex-col gap-2">
+          <h3 class="text-sm font-extrabold text-brand">1. إدارة وترتيب التصنيفات</h3>
+          <div class="flex gap-2">
+            <input id="newCategoryInput" type="text" placeholder="اسم تصنيف جديد" class="input flex-1" />
+            <button id="addCategoryBtn" type="button" class="btn-primary">إضافة</button>
+          </div>
+          <div id="manageCategoriesList" class="flex flex-col gap-1-5"></div>
+          <h4 class="text-xs font-bold text-muted pt-2">تصنيفات الشروحات</h4>
+          <div id="manageVideoCatsList" class="flex flex-col gap-1-5"></div>
+        </section>
+
+        <hr />
+
+        <section class="flex flex-col gap-2">
+          <h3 class="text-sm font-extrabold text-brand">2. النسخ الاحتياطي والتصدير</h3>
+          <div class="grid-sm-2">
+            <button id="exportJsonBtn" type="button" class="btn-emerald">تصدير نسخة (JSON)</button>
+            <label class="btn-muted" style="cursor:pointer;">
+              <span>استيراد ملف (JSON)</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <button id="exportHtmlBtn" type="button" class="btn-sky w-full">📄 تصدير الدليل كصفحة HTML للقراءة</button>
+          <div class="flex gap-2">
+            <button id="copyBackupBtn" type="button" class="btn-muted flex-1">نسخ البيانات للحافظة</button>
+            <button id="pasteBackupBtn" type="button" class="btn-muted flex-1">لصق بيانات</button>
+          </div>
+          <div id="pasteBackupBox" class="hidden flex flex-col gap-2">
+            <textarea id="pasteBackupText" rows="3" dir="ltr" placeholder="الصق بيانات JSON هنا..." class="textarea" style="text-align:left;"></textarea>
+            <button id="pasteBackupApply" type="button" class="btn-primary">دمج البيانات الملصوقة</button>
+          </div>
+        </section>
+
+        <hr />
+
+        <section class="flex flex-col gap-2">
+          <h3 class="text-sm font-extrabold text-brand">3. إضافة روابط دفعة واحدة ومفضلة المتصفح</h3>
+          <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="showFaviconsToggle" checked /> إظهار أيقونات المواقع</label>
+          <textarea id="bulkLinksInput" rows="3" dir="ltr" placeholder="https://..." class="textarea" style="text-align:left;"></textarea>
+          <button id="bulkAddBtn" type="button" class="btn-primary" style="align-self:flex-start;">إضافة الروابط</button>
+          <label class="label text-xs pt-2">استيراد مفضلة المتصفح (ملف HTML مُصدَّر)</label>
+          <input type="file" id="bookmarksInput" accept=".html,.htm" class="text-xs" />
+        </section>
+
+        <hr />
+
+        <section class="flex flex-col gap-2">
+          <h3 class="text-sm font-extrabold text-brand">4. المزامنة السحابية (GitHub Gist)</h3>
+          <div>
+            <label for="gistTokenInput" class="label text-xs">GitHub Personal Access Token</label>
+            <input id="gistTokenInput" type="password" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="input" style="text-align:left;" />
+          </div>
+          <div>
+            <label for="gistIdInput" class="label text-xs">Gist ID (اختياري عند أول رفع)</label>
+            <input id="gistIdInput" type="text" dir="ltr" placeholder="يُملأ تلقائياً" class="input" style="text-align:left;" />
+          </div>
+          <div class="grid-sm-2">
+            <button id="gistPushBtn" type="button" class="btn-primary">☁️ رفع للسحابة</button>
+            <button id="gistPullBtn" type="button" class="btn-muted">⬇️ استرجاع من السحابة</button>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="gistRememberToken" /> تذكّر التوكن على هذا الجهاز</label>
+          <div id="gistStatusBox" class="hidden text-xs" style="padding:0.65rem;border-radius:0.75rem;font-weight:700;"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة إضافة / تعديل شرح ================= -->
+  <div id="videoItemModal" role="dialog" aria-modal="true" class="modal-backdrop hidden">
+    <div class="modal-box sm animate-modal">
+      <div class="modal-head">
+        <h2 id="videoItemTitleHead" class="font-extrabold">حفظ شرح للمشاهدة لاحقاً</h2>
+        <button id="videoItemClose" type="button" aria-label="إغلاق" class="icon-btn">✕</button>
+      </div>
+      <form id="videoItemForm" class="modal-body">
+        <input type="hidden" id="videoItemId" />
+        <div>
+          <label for="videoItemUrl" class="label">رابط الشرح <span class="text-rose">*</span></label>
+          <input id="videoItemUrl" type="text" dir="ltr" required placeholder="https://www.youtube.com/watch?v=..." class="input" style="text-align:left;" />
+        </div>
+        <div>
+          <label for="videoItemTitle" class="label">العنوان</label>
+          <input id="videoItemTitle" type="text" placeholder="عنوان يذكّرك بمحتوى الشرح" class="input" />
+        </div>
+        <div>
+          <label for="videoItemCat" class="label">التصنيف</label>
+          <select id="videoItemCat" class="select"></select>
+          <div id="videoExtraCats" class="flex flex-wrap gap-1-5 mt-2"></div>
+        </div>
+        <div>
+          <label for="videoItemNote" class="label">ملاحظة (اكتب الوقت مثل 12:30 ليصبح رابطاً)</label>
+          <textarea id="videoItemNote" rows="3" class="textarea"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button id="videoItemCancel" type="button" class="btn-muted">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= نافذة التأكيد ================= -->
+  <div id="confirmModal" role="dialog" aria-modal="true" class="modal-backdrop center hidden" style="z-index:60;">
+    <div class="modal-box sm animate-modal" style="padding:1.25rem;gap:1rem;">
+      <h3 id="confirmTitle" class="font-extrabold">تأكيد الإجراء</h3>
+      <p id="confirmMessage" class="text-sm text-muted"></p>
+      <div id="confirmActions" class="flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" aria-live="polite" class="toast-container"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const MAX_PINNED = 30;
+      const PAGE_SIZE = 24;
+
+      const STORAGE_KEYS = {
+        TOOLS: 'smart_tools_dir_items_v2',
+        OLD_TOOLS_V1: 'smart_tools_dir_items_v1',
+        CATEGORIES: 'smart_tools_dir_cats_v1',
+        SETTINGS: 'smart_tools_dir_settings_v1',
+        VIDEOS: 'smart_tools_dir_videos_v1',
+        VCATS: 'smart_tools_dir_vcats_v1',
+        TRASH: 'smart_tools_dir_trash_v1',
+        COLLECTIONS: 'smart_tools_dir_collections_v1',
+        TOMBSTONES: 'smart_tools_dir_tomb_v1'
+      };
+
+      const DEFAULT_CATEGORIES = ['تصميم', 'ذكاء اصطناعي', 'أدوات مجانية', 'برمجة', 'إنتاجية', 'تعليم'];
+      const PRESET_TAGS = ['#بدون_تسجيل', '#يدعم_العربية', '#مفتوح_المصدر', '#محدود_يومياً', '#بدون_إعلانات', '#تطبيق_ويب'];
+      const PRICING_META = {
+        free: { label: 'مجاني بالكامل', cls: 'badge-emerald' },
+        freemium: { label: 'مجاني بحدود', cls: 'badge-amber' },
+        paid: { label: 'مدفوعة', cls: 'badge-rose' }
+      };
+      const STATUS_META = {
+        untried: ['🧪 لم أجربها', 'badge-muted'],
+        tried: ['✅ جربتها', 'badge-sky'],
+        daily: ['💎 أستخدمها دائماً', 'badge-emerald']
+      };
+      const UNCAT = 'غير مصنف';
+      const CAT_PALETTE = ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899'];
+
+      const SAMPLE_TOOLS = [
+        {
+          id: 'sample-photopea', name: 'Photopea', url: 'https://www.photopea.com', category: 'تصميم', pricing: 'free',
+          description: 'محرر صور احترافي مجاني يعمل مباشرة داخل المتصفح، بديل لفوتوشوب ويدعم ملفات PSD.',
+          tags: ['#بدون_تسجيل', '#تطبيق_ويب'],
+          tutorials: [{ title: 'شرح Photopea للمبتدئين', url: 'https://www.youtube.com/watch?v=a3aPaTNV5g4' }],
+          snippets: [{ title: 'اختصار حفظ سريع', content: 'Ctrl + Alt + Shift + S للتصدير للويب' }],
+          note: 'يعمل بالكامل على جهازك داخل المتصفح.', isFavorite: true, isPinned: true, isArchived: false, visits: 8, createdAt: Date.now() - 86400000 * 4
+        },
+        {
+          id: 'sample-removebg', name: 'Remove.bg', url: 'https://www.remove.bg', category: 'ذكاء اصطناعي', pricing: 'freemium',
+          description: 'أداة ذكية لإزالة خلفية أي صورة تلقائياً بدقة عالية في ثوانٍ.',
+          tags: ['#بدون_تسجيل', '#محدود_يومياً'],
+          tutorials: [{ title: 'طريقة تفريغ الصور بـ Remove.bg', url: 'https://www.youtube.com/watch?v=5BGAa73l3u4' }],
+          snippets: [],
+          note: 'التحميل بالجودة العادية مجاني وبدون تسجيل.', isFavorite: true, isPinned: false, isArchived: false, visits: 14, createdAt: Date.now() - 86400000 * 3
+        },
+        {
+          id: 'sample-excalidraw', name: 'Excalidraw', url: 'https://excalidraw.com', category: 'إنتاجية', pricing: 'free',
+          description: 'لوحة رسم تخطيطي مفتوحة المصدر ومجانية بالكامل لشرح الأفكار.',
+          tags: ['#بدون_تسجيل', '#مفتوح_المصدر', '#يدعم_العربية'],
+          tutorials: [{ title: 'شرح شامل لأداة Excalidraw', url: 'https://www.youtube.com/watch?v=OU83LfTIWn8' }],
+          snippets: [],
+          note: '', isFavorite: false, isPinned: false, isArchived: false, visits: 3, createdAt: Date.now() - 86400000
+        }
+      ];
+
+      let state = {
+        tools: [], videos: [], view: 'home', trash: [], tombstones: {}, collections: [],
+        compare: [], sortBy: 'new', statusFilter: 'all',
+        selectMode: false, selectedIds: new Set(),
+        openAccordions: new Set(),
+        renderedCount: PAGE_SIZE,
+        currentFiltered: [],
+        videoCategories: ['ذكاء اصطناعي', 'تصميم', 'برمجة', 'مونتاج', 'تعليم'],
+        selectedVideoCat: 'الكل', categories: [...DEFAULT_CATEGORIES],
+        settings: { theme: 'dark', viewMode: 'grid', gistToken: '', gistId: '', showFavicons: true },
+        activeTab: 'all', selectedCategory: 'الكل', searchQuery: '',
+        onlyVideoTutorials: false, pricingFilter: 'all', activeTags: [],
+        expandedNotes: new Set(), duplicateToolId: null, activeShareTool: null
+      };
+
+      const $ = id => document.getElementById(id);
+      const els = {
+        html: document.documentElement,
+        themeToggleBtn: $('themeToggleBtn'), openSettingsBtn: $('openSettingsBtn'),
+        openAddModalBtn: $('openAddModalBtn'), emptyAddBtn: $('emptyAddBtn'), resetFiltersBtn: $('resetFiltersBtn'),
+        homeSearchSection: $('homeSearchSection'), homeSearchInput: $('homeSearchInput'),
+        clearHomeSearchBtn: $('clearHomeSearchBtn'), homeSearchResults: $('homeSearchResults'),
+        selectModeBtn: $('selectModeBtn'), bulkBar: $('bulkBar'), bulkCount: $('bulkCount'), bulkCatSelect: $('bulkCatSelect'),
+        searchControlsRow: $('searchControlsRow'), toolFiltersGroup: $('toolFiltersGroup'),
+        searchInput: $('searchInput'), clearSearchBtn: $('clearSearchBtn'),
+        videoOnlyBtn: $('videoOnlyBtn'), pricingFilter: $('pricingFilter'), statusFilter: $('statusFilter'),
+        viewGridBtn: $('viewGridBtn'), viewListBtn: $('viewListBtn'), viewAccBtn: $('viewAccBtn'),
+        categoryPillsContainer: $('categoryPillsContainer'),
+        activeTagBar: $('activeTagBar'), activeTagName: $('activeTagName'), clearTagFilterBtn: $('clearTagFilterBtn'),
+        toolsContainer: $('toolsContainer'), scrollSentinel: $('scrollSentinel'), scrollTopBtn: $('scrollTopBtn'),
+        emptyState: $('emptyState'), emptyStateTitle: $('emptyStateTitle'), emptyStateSubtitle: $('emptyStateSubtitle'),
+        inAppBrowserModal: $('inAppBrowserModal'), inAppTitle: $('inAppTitle'), inAppUrlDisplay: $('inAppUrlDisplay'),
+        inAppExternalBtn: $('inAppExternalBtn'), inAppIframe: $('inAppIframe'), closeInAppBtn: $('closeInAppBtn'),
+        toolModal: $('toolModal'), toolModalTitle: $('toolModalTitle'),
+        closeToolModalBtn: $('closeToolModalBtn'), cancelToolModalBtn: $('cancelToolModalBtn'),
+        toolForm: $('toolForm'), toolIdInput: $('toolIdInput'), toolUrlInput: $('toolUrlInput'),
+        fetchMetaBtn: $('fetchMetaBtn'), fetchMetaStatus: $('fetchMetaStatus'),
+        duplicateWarning: $('duplicateWarning'), duplicateWarningText: $('duplicateWarningText'), jumpToDuplicateBtn: $('jumpToDuplicateBtn'),
+        toolNameInput: $('toolNameInput'), toolCategoryInput: $('toolCategoryInput'), toolPricingInput: $('toolPricingInput'),
+        toolDescInput: $('toolDescInput'), presetTagsContainer: $('presetTagsContainer'), toolTagsInput: $('toolTagsInput'),
+        addSnippetRowBtn: $('addSnippetRowBtn'), snippetRowsContainer: $('snippetRowsContainer'),
+        addTutorialRowBtn: $('addTutorialRowBtn'), tutorialRowsContainer: $('tutorialRowsContainer'), toolNoteInput: $('toolNoteInput'),
+        videoModal: $('videoModal'), videoModalTitle: $('videoModalTitle'), videoExternalLink: $('videoExternalLink'),
+        closeVideoModalBtn: $('closeVideoModalBtn'), youtubeIframe: $('youtubeIframe'),
+        shareModal: $('shareModal'), shareModalTitle: $('shareModalTitle'), closeShareModalBtn: $('closeShareModalBtn'),
+        sharePreviewBox: $('sharePreviewBox'), shareWhatsappLink: $('shareWhatsappLink'), shareTelegramLink: $('shareTelegramLink'),
+        shareNativeBtn: $('shareNativeBtn'), shareCopyFormattedBtn: $('shareCopyFormattedBtn'),
+        settingsModal: $('settingsModal'), closeSettingsModalBtn: $('closeSettingsModalBtn'),
+        newCategoryInput: $('newCategoryInput'), addCategoryBtn: $('addCategoryBtn'), manageCategoriesList: $('manageCategoriesList'),
+        exportJsonBtn: $('exportJsonBtn'), exportHtmlBtn: $('exportHtmlBtn'), importJsonInput: $('importJsonInput'),
+        gistTokenInput: $('gistTokenInput'), gistIdInput: $('gistIdInput'),
+        gistPushBtn: $('gistPushBtn'), gistPullBtn: $('gistPullBtn'), gistStatusBox: $('gistStatusBox'),
+        confirmModal: $('confirmModal'), confirmTitle: $('confirmTitle'), confirmMessage: $('confirmMessage'),
+        confirmActions: $('confirmActions'), toastContainer: $('toastContainer')
+      };
+
+      // -------------------- دوال مساعدة --------------------
+      const str = (v, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+      const todayStr = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      const generateId = () => 'tool-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      const safeId = (id, prefix) => String(id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60) || (prefix + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7));
+
+      function debounce(fn, ms = 180) {
+        let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+      }
+
+      const escapeHtml = s => !s ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      const normalizeAr = text => String(text || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+      const ensureUrlProtocol = raw => { const t = (raw || '').trim(); return !t ? '' : (/^https?:\/\//i.test(t) ? t : 'https://' + t); };
+
+      function normalizeUrl(raw) {
+        const w = ensureUrlProtocol(raw); if (!w) return '';
+        try { const p = new URL(w); return p.hostname.toLowerCase().replace(/^www\./, '') + p.pathname.replace(/\/+$/, '') + (p.search || ''); }
+        catch { return w.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, ''); }
+      }
+
+      function getHostname(raw) { try { return new URL(ensureUrlProtocol(raw)).hostname; } catch { return ''; } }
+
+      function extractYouTubeId(raw) {
+        if (!raw) return null;
+        const u = ensureUrlProtocol(raw);
+        try {
+          const p = new URL(u), h = p.hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+          if (h === 'youtu.be') { const id = p.pathname.split('/').filter(Boolean)[0]; if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return id; }
+          if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+            const v = p.searchParams.get('v'); if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+            const m = p.pathname.match(/^\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+          }
+        } catch {}
+        const m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        return m ? m[1] : null;
+      }
+
+      const getToolVisits = tool => Number(tool.visits ?? tool.clicks ?? 0);
+
+      function copyToClipboard(text, msg = 'تم النسخ بنجاح') {
+        const fb = () => {
+          try {
+            const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;opacity:0;left:-9999px'; document.body.appendChild(ta); ta.select();
+            const ok = document.execCommand('copy'); ta.remove();
+            showToast(ok ? msg : 'تعذر النسخ', ok ? 'success' : 'error');
+          } catch { showToast('تعذر النسخ', 'error'); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg, 'success')).catch(fb);
+        else fb();
+      }
+
+      function buildFormattedShareMessage(tool) {
+        const lines = [`✨ ${tool.name}`, tool.description ? `📝 ${tool.description}` : '', `🔗 رابط الموقع: ${ensureUrlProtocol(tool.url)}`];
+        if (Array.isArray(tool.tutorials) && tool.tutorials.length) {
+          lines.push('🎬 الشروحات:');
+          tool.tutorials.forEach(t => lines.push(`• ${t.title || 'شرح الأداة'}: ${ensureUrlProtocol(t.url)}`));
+        }
+        return lines.filter(Boolean).join('\n');
+      }
+
+      function showToast(msg, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type} animate-toast`; toast.textContent = msg;
+        els.toastContainer.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.2s'; setTimeout(() => toast.remove(), 220); }, 2800);
+      }
+
+      function showUndoToast(msg, onUndo) {
+        const toast = document.createElement('div'); toast.className = 'toast toast-info animate-toast';
+        const txt = document.createElement('span'); txt.textContent = msg;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'تراجع';
+        btn.className = 'btn-primary'; btn.style.cssText = 'padding:0.3rem 0.65rem;font-size:0.75rem;';
+        btn.addEventListener('click', () => { onUndo(); toast.remove(); });
+        toast.append(txt, btn); els.toastContainer.appendChild(toast);
+        setTimeout(() => toast.remove(), 7000);
+      }
+
+      function showConfirmModal({ title, message, buttons }) {
+        els.confirmTitle.textContent = title; els.confirmMessage.textContent = message; els.confirmActions.innerHTML = '';
+        buttons.forEach(b => {
+          const el = document.createElement('button'); el.type = 'button'; el.textContent = b.label; el.className = b.className || 'btn-muted';
+          el.addEventListener('click', () => { els.confirmModal.classList.add('hidden'); if (b.onClick) b.onClick(); });
+          els.confirmActions.appendChild(el);
+        });
+        els.confirmModal.classList.remove('hidden');
+      }
+
+      function triggerDownload(file) {
+        const url = URL.createObjectURL(file), a = document.createElement('a');
+        a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+
+      // -------------------- جلب بيانات الموقع تلقائياً --------------------
+      async function autoFetchMetadata(forceOverwrite = false) {
+        const raw = els.toolUrlInput.value.trim();
+        if (!raw || raw.length < 4 || !raw.includes('.')) return;
+        const url = ensureUrlProtocol(raw);
+        const host = getHostname(url).replace(/^www\./, '');
+        if (host && (forceOverwrite || !els.toolNameInput.value.trim())) {
+          const guess = host.split('.')[0];
+          els.toolNameInput.value = guess.charAt(0).toUpperCase() + guess.slice(1);
+        }
+        if (!navigator.onLine) return;
+        els.fetchMetaStatus.textContent = '⏳ جاري جلب بيانات الموقع...';
+        els.fetchMetaStatus.classList.remove('hidden');
+        try {
+          const res = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url));
+          if (res.ok) {
+            const json = await res.json();
+            const d = json && json.data;
+            if (d) {
+              if (d.title && (forceOverwrite || !els.toolNameInput.value.trim() || els.toolNameInput.value.toLowerCase() === host.split('.')[0])) {
+                els.toolNameInput.value = String(d.title).slice(0, 120);
+              }
+              if (d.description && (forceOverwrite || !els.toolDescInput.value.trim())) {
+                els.toolDescInput.value = String(d.description).slice(0, 300);
+              }
+              els.fetchMetaStatus.textContent = '✓ تم جلب البيانات (يمكنك تعديلها يدوياً)';
+              setTimeout(() => els.fetchMetaStatus.classList.add('hidden'), 2500);
+              return;
+            }
+          }
+          els.fetchMetaStatus.classList.add('hidden');
+        } catch {
+          els.fetchMetaStatus.classList.add('hidden');
+        }
+      }
+
+      // -------------------- تنظيف البيانات والتخزين --------------------
+      function sanitizeTool(item) {
+        if (!item || typeof item !== 'object' || !str(item.url)) return null;
+        return {
+          id: safeId(item.id, 'tool-'),
+          name: str(item.name, 200) || getHostname(item.url) || 'بدون اسم',
+          url: str(item.url),
+          category: str(item.category, 100) || UNCAT,
+          pricing: PRICING_META[item.pricing] ? item.pricing : 'free',
+          description: str(item.description, 1000),
+          tags: (Array.isArray(item.tags) ? item.tags : []).map(t => str(t, 50)).filter(Boolean).slice(0, 30),
+          tutorials: (Array.isArray(item.tutorials) ? item.tutorials : []).filter(t => t && str(t.url)).map(t => ({ title: str(t.title, 200), url: str(t.url) })).slice(0, 30),
+          snippets: (Array.isArray(item.snippets) ? item.snippets : []).filter(s => s && str(s.content)).map(s => ({ title: str(s.title, 120) || 'مقتطف', content: str(s.content, 2000) })).slice(0, 20),
+          note: str(item.note, 2000),
+          isFavorite: Boolean(item.isFavorite),
+          isPinned: Boolean(item.isPinned),
+          isArchived: Boolean(item.isArchived),
+          status: ['untried', 'tried', 'daily'].includes(item.status) ? item.status : '',
+          rating: Math.min(5, Math.max(0, Math.round(Number(item.rating)) || 0)),
+          alternatives: str(item.alternatives, 300),
+          renewAt: /^\d{4}-\d{2}-\d{2}$/.test(item.renewAt || '') ? item.renewAt : '',
+          isBroken: Boolean(item.isBroken),
+          extraCats: [...new Set((Array.isArray(item.extraCats) ? item.extraCats : []).map(c => str(c, 100)).filter(Boolean))].slice(0, 10),
+          steps: (Array.isArray(item.steps) ? item.steps : []).map(x => str(x, 300)).filter(Boolean).slice(0, 30),
+          lastVisited: Number(item.lastVisited) || 0,
+          updatedAt: Number(item.updatedAt) || Number(item.createdAt) || Date.now(),
+          visits: Math.max(0, Number(getToolVisits(item)) || 0),
+          createdAt: Number(item.createdAt) || Date.now()
+        };
+      }
+
+      function sanitizeVideo(item) {
+        if (!item || typeof item !== 'object' || !str(item.url)) return null;
+        return {
+          id: safeId(item.id, 'vid-'), url: str(item.url), title: str(item.title, 200), note: str(item.note, 2000),
+          watched: Boolean(item.watched), updatedAt: Number(item.updatedAt) || Number(item.createdAt) || Date.now(),
+          category: str(item.category, 100),
+          extraCats: [...new Set((Array.isArray(item.extraCats) ? item.extraCats : []).map(c => str(c, 100)).filter(Boolean))].slice(0, 10),
+          createdAt: Number(item.createdAt) || Date.now()
+        };
+      }
+
+      function sanitizeCollection(c) {
+        if (!c || typeof c !== 'object' || !str(c.name, 100)) return null;
+        return { id: safeId(c.id, 'col-'), name: str(c.name, 100), toolIds: (Array.isArray(c.toolIds) ? c.toolIds : []).map(String).slice(0, 500) };
+      }
+
+      let lastSyncInfo = { added: 0, updated: 0 };
+      const toolSnap = new Map(), vidSnap = new Map();
+      const snapOf = t => { const { visits, lastVisited, updatedAt, ...rest } = t; return JSON.stringify(rest); };
+
+      function saveTools() {
+        const now = Date.now();
+        state.tools.forEach(t => { if (toolSnap.get(t.id) !== snapOf(t)) { t.updatedAt = now; toolSnap.set(t.id, snapOf(t)); } });
+        try { localStorage.setItem(STORAGE_KEYS.TOOLS, JSON.stringify(state.tools)); }
+        catch { showToast('تعذر حفظ البيانات محلياً (ربما امتلأت المساحة)', 'error'); }
+      }
+
+      function saveVideos() {
+        state.videos.forEach(v => {
+          const sn = JSON.stringify({ ...v, updatedAt: 0 });
+          if (!vidSnap.has(v.id)) v.updatedAt = v.updatedAt || Date.now();
+          else if (vidSnap.get(v.id) !== sn) v.updatedAt = Date.now();
+          vidSnap.set(v.id, sn);
+        });
+        try { localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(state.videos)); } catch {}
+        fillMissingTitles();
+      }
+
+      const saveCategories = () => { try { localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories)); } catch {} };
+      const saveVideoCats = () => { try { localStorage.setItem(STORAGE_KEYS.VCATS, JSON.stringify(state.videoCategories)); } catch {} };
+      const saveSettings = () => { try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings)); } catch {} };
+      const saveTrash = () => { try { localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(state.trash)); } catch {} };
+      const saveCollections = () => { try { localStorage.setItem(STORAGE_KEYS.COLLECTIONS, JSON.stringify(state.collections)); } catch {} };
+
+      function saveTombstones() {
+        const limit = Date.now() - 60 * 864e5;
+        Object.keys(state.tombstones).forEach(k => { if (!(state.tombstones[k] > limit)) delete state.tombstones[k]; });
+        try { localStorage.setItem(STORAGE_KEYS.TOMBSTONES, JSON.stringify(state.tombstones)); } catch {}
+      }
+      const markDeleted = url => { state.tombstones[normalizeUrl(url)] = Date.now(); saveTombstones(); };
+
+      function cleanOrphanedCollectionIds() {
+        const valid = new Set([...state.tools.map(t => t.id), ...state.trash.map(t => t.id)]);
+        let ch = false;
+        state.collections.forEach(c => { const f = c.toolIds.filter(id => valid.has(id)); if (f.length !== c.toolIds.length) { c.toolIds = f; ch = true; } });
+        if (ch) saveCollections();
+      }
+
+      function reassignCategory(oldCat) {
+        let target = state.categories.includes(UNCAT) && oldCat !== UNCAT ? UNCAT : null;
+        if (!target && oldCat !== UNCAT) { state.categories.push(UNCAT); target = UNCAT; }
+        if (!target) target = state.categories.find(c => c !== oldCat) || UNCAT;
+        state.tools.forEach(t => {
+          if (t.extraCats) t.extraCats = t.extraCats.filter(c => c !== oldCat);
+          if (t.category === oldCat) t.category = target;
+        });
+        saveTools();
+      }
+
+      function mergeTools(list, sharedOnly) {
+        const byNorm = new Map(state.tools.map(t => [normalizeUrl(t.url), t]));
+        let added = 0, updated = 0;
+        list.forEach(item => {
+          const c = sanitizeTool(item); if (!c) return;
+          const n = normalizeUrl(c.url), cur = byNorm.get(n);
+          if (!cur) {
+            const tomb = state.tombstones[n];
+            if (!sharedOnly && tomb && tomb > c.updatedAt) return;
+            delete state.tombstones[n];
+            state.trash = state.trash.filter(t => normalizeUrl(t.url) !== n);
+            state.tools.push(c); byNorm.set(n, c); toolSnap.set(c.id, snapOf(c)); added++;
+          } else if (!sharedOnly && c.updatedAt > cur.updatedAt) {
+            const keep = { id: cur.id, visits: Math.max(cur.visits || 0, c.visits || 0), lastVisited: Math.max(cur.lastVisited || 0, c.lastVisited || 0) };
+            Object.assign(cur, c, keep); toolSnap.set(cur.id, snapOf(cur)); updated++;
+          }
+        });
+        lastSyncInfo = { added, updated };
+        saveTombstones(); saveTrash();
+      }
+
+      function applyTombstones(map) {
+        if (!map || typeof map !== 'object' || Array.isArray(map)) return;
+        Object.entries(map).forEach(([n, ts]) => {
+          ts = Number(ts); if (!ts || n.length > 500) return;
+          if ((state.tombstones[n] || 0) < ts) state.tombstones[n] = ts;
+          if (n.startsWith('v:')) {
+            const vi = state.videos.findIndex(x => 'v:' + normalizeUrl(x.url) === n);
+            if (vi >= 0 && (state.videos[vi].updatedAt || 0) < ts) { state.videos.splice(vi, 1); saveVideos(); }
+            return;
+          }
+          const i = state.tools.findIndex(t => normalizeUrl(t.url) === n);
+          if (i >= 0 && state.tools[i].updatedAt < ts) {
+            const [t] = state.tools.splice(i, 1);
+            state.trash.unshift({ ...t, deletedAt: Date.now() });
+          }
+        });
+        saveTombstones(); saveTrash();
+      }
+
+      function loadState() {
+        try {
+          const savedV2 = localStorage.getItem(STORAGE_KEYS.TOOLS);
+          if (savedV2 !== null) state.tools = (JSON.parse(savedV2) || []).map(sanitizeTool).filter(Boolean);
+          else {
+            let custom = [];
+            const oldV1 = localStorage.getItem(STORAGE_KEYS.OLD_TOOLS_V1);
+            if (oldV1) { try { custom = (JSON.parse(oldV1) || []).filter(x => x && !String(x.id || '').startsWith('sample-')).map(sanitizeTool).filter(Boolean); } catch {} }
+            state.tools = [...custom, ...SAMPLE_TOOLS.map(sanitizeTool)];
+            saveTools();
+          }
+          const cats = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || 'null');
+          if (Array.isArray(cats) && cats.length) state.categories = cats;
+          state.videos = (JSON.parse(localStorage.getItem(STORAGE_KEYS.VIDEOS) || '[]') || []).map(sanitizeVideo).filter(Boolean);
+          const vc = JSON.parse(localStorage.getItem(STORAGE_KEYS.VCATS) || 'null');
+          if (Array.isArray(vc) && vc.length) state.videoCategories = vc.map(c => str(c, 100)).filter(Boolean);
+          const limit = Date.now() - 30 * 864e5;
+          state.trash = (JSON.parse(localStorage.getItem(STORAGE_KEYS.TRASH) || '[]') || []).map(t => { const c = sanitizeTool(t); if (c) c.deletedAt = Number(t.deletedAt) || Date.now(); return c; }).filter(t => t && t.deletedAt > limit);
+          state.collections = (JSON.parse(localStorage.getItem(STORAGE_KEYS.COLLECTIONS) || '[]') || []).map(sanitizeCollection).filter(Boolean);
+          state.tombstones = JSON.parse(localStorage.getItem(STORAGE_KEYS.TOMBSTONES) || '{}') || {};
+          const ss = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          if (!ss) state.settings.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          else state.settings = { ...state.settings, ...JSON.parse(ss) };
+        } catch { state.tools = SAMPLE_TOOLS.map(sanitizeTool); }
+      }
+
+      // -------------------- استقبال المشاركة من أندرويد (Share Target) --------------------
+      function receiveShared(raw) {
+        raw = String(raw || '').trim();
+        const m = raw.match(/https?:\/\/[^\s]+/i);
+        if (!m) { showToast('لم أجد رابطاً في المشاركة', 'warning'); return; }
+        const url = m[0], title = raw.replace(url, '').replace(/\s+/g, ' ').trim().slice(0, 200);
+        const n = normalizeUrl(url);
+        if ([...state.tools, ...state.videos, ...state.trash].some(x => normalizeUrl(x.url) === n)) {
+          showToast('هذا الرابط محفوظ مسبقاً في دليلك', 'warning'); return;
+        }
+        if (extractYouTubeId(url)) {
+          state.videos.unshift({ id: safeId('', 'vid-'), url, title, note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() });
+          saveVideos(); renderAll(); showToast('تم حفظ الشرح من المشاركة 🎬', 'success');
+        } else {
+          openToolModal(null);
+          els.toolUrlInput.value = url;
+          if (title && title.length < 100) els.toolNameInput.value = title;
+          autoFetchMetadata(false);
+        }
+      }
+
+      function setupShareReceiver() {
+        window.receiveSharedText = receiveShared;
+        window.handleSharedText = receiveShared;
+        window.addEventListener('sharedtext', e => receiveShared(e.detail));
+        try {
+          const p = new URLSearchParams(location.search + (location.hash.includes('=') ? '&' + location.hash.slice(1) : ''));
+          const t = ['shared', 'text', 'url', 'link', 'sharedText'].map(k => p.get(k)).find(Boolean);
+          if (t) { history.replaceState(history.state, '', location.pathname); receiveShared(t); }
+        } catch {}
+      }
+
+      // -------------------- تصدير الدليل كصفحة HTML للقراءة --------------------
+      function exportReadableHtml() {
+        const active = state.tools.filter(t => !t.isArchived);
+        const byCat = new Map();
+        active.forEach(t => {
+          const c = t.category || UNCAT;
+          if (!byCat.has(c)) byCat.set(c, []);
+          byCat.get(c).push(t);
+        });
+        const sectionsHtml = [...byCat.entries()].map(([cat, items]) => `
+          <section class="cat-sec">
+            <h2>${escapeHtml(cat)} (${items.length})</h2>
+            <div class="grid">${items.map(t => `
+              <article class="card">
+                <h3><a href="${escapeHtml(ensureUrlProtocol(t.url))}" target="_blank" rel="noopener">${escapeHtml(t.name)} ↗</a></h3>
+                ${t.description ? `<p>${escapeHtml(t.description)}</p>` : ''}
+                ${(t.tags || []).length ? `<div class="tags">${t.tags.map(g => `<span>${escapeHtml(g)}</span>`).join('')}</div>` : ''}
+                ${(t.snippets || []).length ? `<div class="snips">${t.snippets.map(s => `<div><strong>${escapeHtml(s.title)}:</strong> <code>${escapeHtml(s.content)}</code></div>`).join('')}</div>` : ''}
+                ${(t.tutorials || []).length ? `<div class="tuts">${t.tutorials.map(u => `<a href="${escapeHtml(ensureUrlProtocol(u.url))}" target="_blank">🎬 ${escapeHtml(u.title || 'شرح')}</a>`).join('')}</div>` : ''}
+              </article>`).join('')}</div>
+          </section>`).join('');
+
+        const vidsHtml = state.videos.length ? `
+          <section class="cat-sec">
+            <h2>🎬 مكتبة الشروحات (${state.videos.length})</h2>
+            <div class="grid">${state.videos.map(v => `
+              <article class="card">
+                <h3><a href="${escapeHtml(ensureUrlProtocol(v.url))}" target="_blank" rel="noopener">${escapeHtml(v.title || getHostname(v.url))} ↗</a></h3>
+                ${v.note ? `<p>${escapeHtml(v.note)}</p>` : ''}
+              </article>`).join('')}</div>
+          </section>` : '';
+
+        const doc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>دليل الأدوات والمواقع الذكي - نسخة للقراءة</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f1f5f9;margin:0;padding:1.5rem;line-height:1.6}
+header{max-width:68rem;margin:0 auto 2rem;border-bottom:1px solid #334155;padding-bottom:1rem}
+h1{margin:0 0 .3rem;color:#818cf8} .cat-sec{max-width:68rem;margin:0 auto 2rem}
+h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1rem}
+.card h3{margin:0 0 .4rem;font-size:1rem} .card h3 a{color:#f8fafc;text-decoration:none} .card h3 a:hover{color:#818cf8}
+.card p{margin:0 0 .6rem;font-size:.85rem;color:#cbd5e1}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.5rem} .tags span{background:#334155;padding:.15rem .45rem;border-radius:6px;font-size:.72rem}
+.snips{background:#0f172a;padding:.5rem;border-radius:8px;font-size:.78rem;margin-bottom:.5rem}
+.tuts a{display:inline-block;margin-left:.5rem;font-size:.8rem;color:#fb7185;text-decoration:none}</style></head>
+<body><header><h1>دليل الأدوات والمواقع الذكي</h1><p>تاريخ التصدير: ${todayStr()} • ${active.length} أداة و ${state.videos.length} شرح</p></header>${sectionsHtml}${vidsHtml}</body></html>`;
+
+        triggerDownload(new File([doc], `دليل-الأدوات-للقراءة-${todayStr()}.html`, { type: 'text/html;charset=utf-8' }));
+        showToast('تم تصدير صفحة HTML للقراءة بنجاح', 'success');
+      }
+
+      // -------------------- العارض الداخلي --------------------
+      function openInAppBrowser(tool) {
+        const safeUrl = ensureUrlProtocol(tool.url);
+        tool.visits = getToolVisits(tool) + 1; tool.lastVisited = Date.now(); saveTools();
+        els.inAppTitle.textContent = tool.name || 'عرض الموقع';
+        els.inAppUrlDisplay.textContent = safeUrl;
+        els.inAppExternalBtn.href = safeUrl;
+        els.inAppIframe.src = safeUrl;
+        els.inAppBrowserModal.classList.remove('hidden');
+      }
+
+      function closeInAppBrowser() {
+        els.inAppBrowserModal.classList.add('hidden');
+        els.inAppIframe.src = 'about:blank';
+      }
+
+      // -------------------- المظهر والوصولية --------------------
+      const applyTheme = () => els.html.classList.toggle('dark', state.settings.theme === 'dark');
+
+      function applyViewModeUI() {
+        const m = state.settings.viewMode;
+        els.viewGridBtn.classList.toggle('active', m === 'grid');
+        els.viewListBtn.classList.toggle('active', m === 'list');
+        els.viewAccBtn.classList.toggle('active', m === 'accordion');
+        els.toolsContainer.className = m === 'grid' ? 'tools-grid' : (m === 'list' ? 'tools-list' : 'tools-accordion');
+      }
+
+      function closeDynamicModals() {
+        ['compareModal', 'collectionModal'].forEach(id => { const el = $(id); if (el) el.remove(); });
+      }
+
+      function closeAllModals() {
+        closeInAppBrowser(); closeVideoModal(); closeShareModal(); closeToolModal(); closeSettingsModal();
+        $('videoItemModal').classList.add('hidden'); els.confirmModal.classList.add('hidden');
+        closeDynamicModals();
+      }
+
+      function initDialogA11y() {
+        let pushed = 0, prevOpen = 0;
+        const openDialogs = () => [...document.querySelectorAll('[role="dialog"]')].filter(d => !d.classList.contains('hidden'));
+        new MutationObserver(() => {
+          const n = openDialogs().length;
+          document.body.style.overflow = n > 0 ? 'hidden' : '';
+          try {
+            if (n > prevOpen) { for (let i = prevOpen; i < n; i++) { history.pushState({ dlg: 1 }, ''); pushed++; } }
+            else if (n === 0 && pushed > 0) { const k = pushed; pushed = 0; history.go(-k); }
+          } catch {}
+          prevOpen = n;
+        }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+        window.addEventListener('popstate', e => {
+          const open = openDialogs();
+          if (open.length) {
+            pushed = Math.max(0, pushed - 1);
+            const d = open[open.length - 1];
+            if (d.id === 'compareModal' || d.id === 'collectionModal') d.remove();
+            else if (d.id === 'inAppBrowserModal') closeInAppBrowser();
+            else if (d.id === 'videoModal') closeVideoModal();
+            else d.classList.add('hidden');
+            return;
+          }
+          if (!(e.state && e.state.section)) goHome();
+        });
+      }
+
+      // -------------------- البحث الشامل --------------------
+      function renderHomeSearch() {
+        const q = normalizeAr(els.homeSearchInput.value.trim());
+        els.clearHomeSearchBtn.classList.toggle('hidden', !q);
+        if (!q) { els.homeSearchResults.classList.add('hidden'); els.homeSearchResults.innerHTML = ''; return; }
+        const mt = state.tools.filter(t => !t.isArchived && normalizeAr([t.name, t.description, t.category, ...(t.tags || []), t.note, ...(t.snippets || []).map(s => s.title + ' ' + s.content)].join(' ')).includes(q)).slice(0, 6);
+        const mv = state.videos.filter(v => normalizeAr([v.title, v.note, v.url, v.category].join(' ')).includes(q)).slice(0, 4);
+        els.homeSearchResults.classList.remove('hidden');
+        if (!mt.length && !mv.length) { els.homeSearchResults.innerHTML = '<p class="text-xs text-muted">لا توجد نتائج مطابقة.</p>'; return; }
+        els.homeSearchResults.innerHTML = [
+          ...mt.map(t => `<div class="flex items-center justify-between gap-2 act-btn" style="padding:0.55rem 0.75rem;"><button type="button" data-home-tool="${escapeHtml(t.id)}" class="truncate flex-1" style="text-align:right;">🧰 ${escapeHtml(t.name)}</button><a href="${escapeHtml(ensureUrlProtocol(t.url))}" target="_blank" rel="noopener noreferrer" class="badge badge-brand shrink-0">↗</a></div>`),
+          ...mv.map(v => `<button type="button" data-home-vid="${escapeHtml(v.id)}" class="flex items-center justify-between gap-2 act-btn" style="padding:0.55rem 0.75rem;text-align:right;"><span class="truncate">🎬 ${escapeHtml(v.title || getHostname(v.url))}</span><span class="badge badge-rose shrink-0">شرح</span></button>`)
+        ].join('');
+      }
+
+      // -------------------- الرئيسية والأقسام --------------------
+      const SECTION_LABELS = { all: 'المواقع', videos: 'الشروحات', favorites: 'المفضلة', recent: 'أُضيف مؤخراً', most_used: 'الأكثر استخداماً', review: 'يحتاج مراجعة', later: 'للتجربة لاحقاً', archive: 'الأرشيف', trash: 'السلة', collections: 'المجموعات', stats: 'الإحصائيات' };
+      const HOME_SECTIONS = [
+        { id: 'all', icon: '🧰', desc: 'كل أدواتك ومواقعك' }, { id: 'videos', icon: '🎬', desc: 'شروحات تعود إليها لاحقاً' },
+        { id: 'favorites', icon: '⭐', desc: 'الأدوات التي تحبها' }, { id: 'recent', icon: '🆕', desc: 'آخر ما أضفته' },
+        { id: 'most_used', icon: '🔥', desc: 'ما تفتحه كثيراً' }, { id: 'review', icon: '🛠️', desc: 'مكسورة أو تجدّد حدها أو منسية' },
+        { id: 'later', icon: '🧪', desc: 'أدوات لم تجرّبها بعد' }, { id: 'archive', icon: '🗄️', desc: 'أدوات لا تحتاجها الآن' },
+        { id: 'collections', icon: '📁', desc: 'حزم أدوات لمهمة واحدة' }, { id: 'stats', icon: '📊', desc: 'أرقام عن دليلك' },
+        { id: 'trash', icon: '🗑️', desc: 'تُحذف نهائياً بعد 30 يوماً' }
+      ];
+      const isReview = t => !t.isArchived && Boolean(t.isBroken || (t.renewAt && t.renewAt <= todayStr()) || (t.status !== 'untried' && Date.now() - (t.lastVisited || t.createdAt || 0) > 60 * 864e5));
+
+      let clipUrl = '';
+      function renderHome() {
+        const active = state.tools.filter(t => !t.isArchived);
+        const counts = {
+          all: active.length, videos: state.videos.length, favorites: active.filter(t => t.isFavorite).length,
+          recent: Math.min(30, active.length), most_used: active.filter(t => getToolVisits(t) > 0).length,
+          archive: state.tools.length - active.length, trash: state.trash.length, collections: state.collections.length,
+          stats: '', review: active.filter(isReview).length, later: active.filter(t => t.status === 'untried').length
+        };
+        const banners = [];
+        if (clipUrl) {
+          const yt = Boolean(extractYouTubeId(clipUrl));
+          banners.push(`<div class="banner banner-violet"><span class="truncate" dir="ltr">📋 ${escapeHtml(getHostname(clipUrl) || clipUrl)}</span><span class="flex gap-1-5 shrink-0"><button type="button" data-section="__clip_add" class="btn-primary" style="padding:0.35rem 0.7rem;font-size:0.75rem;">${yt ? 'حفظ كشرح' : 'إضافة كأداة'}</button><button type="button" data-section="__clip_no" class="btn-muted" style="padding:0.35rem 0.6rem;font-size:0.75rem;">✕</button></span></div>`);
+        }
+        const lastB = state.settings.lastBackup || 0, daysB = Math.floor((Date.now() - lastB) / 864e5);
+        if (state.tools.length + state.videos.length >= 3 && (!lastB || daysB >= 14)) {
+          banners.push(`<div class="banner banner-amber"><span>💾 ${lastB ? `مرّ ${daysB} يوماً على آخر نسخة احتياطية` : 'لم تحفظ نسخة احتياطية بعد'}</span><button type="button" data-section="__backup" class="btn-primary" style="background:#f59e0b;color:#0f172a;padding:0.35rem 0.7rem;font-size:0.75rem;">تصدير الآن</button></div>`);
+        }
+        const renewCount = active.filter(t => t.renewAt && t.renewAt <= todayStr()).length;
+        if (renewCount) banners.push(`<button type="button" data-section="all" class="banner banner-emerald">🔔 ${renewCount} أداة تجدد حدها المجاني، افتح المواقع لتراها</button>`);
+
+        $('homeView').innerHTML = banners.join('') + HOME_SECTIONS.map(s => `
+          <button type="button" data-section="${s.id}" class="home-tile">
+            <span class="home-tile-icon">${s.icon}</span>
+            <span class="home-tile-title">${SECTION_LABELS[s.id]}</span>
+            <span class="home-tile-desc">${s.desc}</span>
+            <span class="home-tile-count">${counts[s.id]}</span>
+          </button>`).join('');
+      }
+
+      function openSection(id) {
+        const wasSection = state.view === 'section';
+        state.activeTab = id; state.view = 'section'; state.selectMode = false; state.selectedIds.clear();
+        state.selectedCategory = 'الكل'; state.selectedVideoCat = 'الكل'; state.activeTags = [];
+        state.searchQuery = ''; state.pricingFilter = 'all'; state.statusFilter = 'all'; state.onlyVideoTutorials = false;
+        state.renderedCount = PAGE_SIZE;
+        els.searchInput.value = ''; els.pricingFilter.value = 'all'; els.statusFilter.value = 'all'; els.clearSearchBtn.classList.add('hidden');
+        history[wasSection ? 'replaceState' : 'pushState']({ section: id }, '');
+        renderAll(); window.scrollTo(0, 0);
+      }
+
+      function goHome() { state.view = 'home'; state.selectMode = false; state.selectedIds.clear(); renderAll(); window.scrollTo(0, 0); }
+
+      function updateBottomNav() {
+        document.querySelectorAll('#bottomNav [data-nav]').forEach(b => {
+          const k = b.dataset.nav; if (k === 'add') return;
+          b.classList.toggle('active', k === 'home' ? state.view === 'home' : (state.view === 'section' && state.activeTab === k));
+        });
+      }
+
+      // -------------------- التصنيفات وإعادة الترتيب --------------------
+      const catColor = cat => { const c = (state.settings.catColors || {})[cat]; return CAT_PALETTE.includes(c) ? c : ''; };
+      const catDot = cat => catColor(cat) ? `<span style="display:inline-block;width:0.5rem;height:0.5rem;border-radius:99px;margin-left:0.35rem;background:${catColor(cat)};"></span>` : '';
+
+      function moveCategory(list, index, dir, saveFn) {
+        const next = index + dir;
+        if (next < 0 || next >= list.length) return;
+        [list[index], list[next]] = [list[next], list[index]];
+        saveFn(); renderManageCategories(); renderManageVideoCats(); renderCategoryPills();
+      }
+
+      function renderCategoryPills() {
+        const isV = state.activeTab === 'videos';
+        const allCats = ['الكل', ...(isV ? state.videoCategories : state.categories)];
+        els.categoryPillsContainer.innerHTML = allCats.map(cat => `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill ${(isV ? state.selectedVideoCat : state.selectedCategory) === cat ? 'active' : ''}">${catDot(cat)}${escapeHtml(cat)}</button>`).join('') + '<button type="button" data-add-cat class="cat-pill-add">＋ تصنيف</button>';
+      }
+
+      function startInlineCat(btn) {
+        const isV = state.activeTab === 'videos';
+        const input = document.createElement('input');
+        input.type = 'text'; input.placeholder = 'اسم التصنيف'; input.className = 'input'; input.style.cssText = 'width:9rem;padding:0.35rem 0.65rem;font-size:0.8rem;';
+        btn.replaceWith(input); input.focus();
+        let done = false;
+        const finish = save => {
+          if (done) return; done = true;
+          const v = input.value.trim();
+          if (save && v) {
+            const list = isV ? state.videoCategories : state.categories;
+            if (!list.includes(v)) { list.push(v); isV ? saveVideoCats() : saveCategories(); }
+            if (isV) state.selectedVideoCat = v; else state.selectedCategory = v;
+            renderManageCategories(); renderManageVideoCats();
+            showToast(`تمت إضافة تصنيف "${v}"`, 'success');
+          }
+          renderAll();
+        };
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') finish(false); });
+        input.addEventListener('blur', () => finish(Boolean(input.value.trim())));
+      }
+
+      function updateBulkBar() {
+        const show = state.selectMode && state.view === 'section';
+        els.bulkBar.classList.toggle('hidden', !show);
+        els.selectModeBtn.classList.toggle('active-brand', state.selectMode);
+        if (show) {
+          els.bulkCount.textContent = `${state.selectedIds.size} محدد`;
+          els.bulkCatSelect.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        }
+      }
+
+      // -------------------- الفلترة والبطاقات --------------------
+      function getFilteredTools() {
+        let list = [...state.tools];
+        if (state.activeTab === 'archive') list = list.filter(t => t.isArchived);
+        else {
+          list = list.filter(t => !t.isArchived);
+          if (state.activeTab === 'review') list = list.filter(isReview);
+          else if (state.activeTab === 'later') list = list.filter(t => t.status === 'untried');
+          else if (state.activeTab === 'favorites') list = list.filter(t => t.isFavorite);
+          else if (state.activeTab === 'most_used') list = list.filter(t => getToolVisits(t) > 0);
+        }
+        if (state.selectedCategory !== 'الكل') list = list.filter(t => t.category === state.selectedCategory || (t.extraCats || []).includes(state.selectedCategory));
+        if (state.onlyVideoTutorials) list = list.filter(t => Array.isArray(t.tutorials) && t.tutorials.some(tut => Boolean(extractYouTubeId(tut.url))));
+        if (state.pricingFilter !== 'all') list = list.filter(t => t.pricing === state.pricingFilter);
+        if (state.statusFilter !== 'all') list = list.filter(t => t.status === state.statusFilter);
+        if (state.activeTags.length) list = list.filter(t => state.activeTags.every(g => (t.tags || []).includes(g)));
+
+        const q = normalizeAr(state.searchQuery.trim());
+        if (q) list = list.filter(t => normalizeAr([t.name, t.description, t.category, ...(t.extraCats || []), t.note, t.url, ...(t.tags || []), ...(t.tutorials || []).map(x => x.title), ...(t.snippets || []).map(s => s.title + ' ' + s.content)].join(' ')).includes(q));
+
+        const newest = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
+        const pinFirst = (a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned));
+
+        if (state.activeTab === 'most_used') list.sort((a, b) => pinFirst(a, b) || (getToolVisits(b) - getToolVisits(a)));
+        else if (state.activeTab === 'recent') { list.sort((a, b) => pinFirst(a, b) || newest(a, b)); list = list.slice(0, 30); }
+        else if (state.sortBy === 'name') list.sort((a, b) => pinFirst(a, b) || a.name.localeCompare(b.name, 'ar'));
+        else if (state.sortBy === 'visits') list.sort((a, b) => pinFirst(a, b) || (getToolVisits(b) - getToolVisits(a)));
+        else if (state.sortBy === 'visited') list.sort((a, b) => pinFirst(a, b) || ((b.lastVisited || 0) - (a.lastVisited || 0)));
+        else if (state.sortBy === 'rating') list.sort((a, b) => pinFirst(a, b) || ((b.rating || 0) - (a.rating || 0)) || newest(a, b));
+        else if (state.sortBy === 'fav') list.sort((a, b) => pinFirst(a, b) || (Number(b.isFavorite) - Number(a.isFavorite)) || newest(a, b));
+        else list.sort((a, b) => pinFirst(a, b) || newest(a, b));
+        return list;
+      }
+
+      function buildFaviconHtml(url, name, small = false) {
+        const host = getHostname(url);
+        const fav = host && state.settings.showFavicons !== false ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64` : '';
+        const letter = escapeHtml((name || '?').trim().charAt(0).toUpperCase());
+        return `<div class="favicon-box ${small ? 'favicon-sm' : ''}">${fav ? `<img src="${fav}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />` : ''}<span class="${fav ? 'hidden' : ''}">${letter}</span></div>`;
+      }
+
+      const extraBadges = tool => (tool.extraCats || []).filter(c => c !== tool.category).map(c => `<span class="badge badge-purple">${escapeHtml(c)}</span>`).join('');
+
+      function buildMetaBadges(tool) {
+        const b = [];
+        if (tool.isPinned) b.push(`<span class="badge badge-amber">📌 مثبّت</span>`);
+        if (STATUS_META[tool.status]) b.push(`<span class="badge ${STATUS_META[tool.status][1]}">${STATUS_META[tool.status][0]}</span>`);
+        if (tool.rating > 0) b.push(`<span class="text-amber text-xs">${'★'.repeat(tool.rating)}${'☆'.repeat(5 - tool.rating)}</span>`);
+        if (tool.isBroken) b.push(`<span class="badge badge-rose">⚠️ معطّل</span>`);
+        if (tool.renewAt) b.push(tool.renewAt <= todayStr() ? `<span class="badge badge-amber">🔔 تجدد الحد</span>` : `<span class="badge badge-muted">🔔 ${tool.renewAt}</span>`);
+        return b.join('');
+      }
+
+      function buildSnippetsHtml(tool) {
+        const snips = Array.isArray(tool.snippets) ? tool.snippets : [];
+        if (!snips.length) return '';
+        return `<div class="pt-2 border-t flex flex-col gap-1-5">
+          <span class="text-xs text-muted font-bold">⚡ مقتطفات وأوامر (${snips.length}):</span>
+          ${snips.map((s, idx) => `<div class="snippet-box"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold truncate">${escapeHtml(s.title)}</span><button type="button" data-action="copy-snippet" data-id="${escapeHtml(tool.id)}" data-snip-idx="${idx}" class="act-btn act-brand shrink-0" style="padding:0.2rem 0.5rem;font-size:0.7rem;">نسخ</button></div><div class="snippet-code">${escapeHtml(s.content)}</div></div>`).join('')}
+        </div>`;
+      }
+
+      function buildCardHtml(tool) {
+        const pricing = PRICING_META[tool.pricing] || PRICING_META.free;
+        const hasNote = Boolean(tool.note && tool.note.trim()), isNoteOpen = state.expandedNotes.has(tool.id);
+        const safeUrl = ensureUrlProtocol(tool.url), visits = getToolVisits(tool), tuts = tool.tutorials || [];
+        const selected = state.selectedIds.has(tool.id);
+
+        return `
+          <article class="card ${tool.isPinned ? 'is-pinned' : ''} ${selected ? 'is-selected' : ''}">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${state.selectMode ? `<input type="checkbox" data-action="bulk-toggle" data-id="${escapeHtml(tool.id)}" ${selected ? 'checked' : ''} style="width:1.15rem;height:1.15rem;accent-color:var(--brand);" />` : ''}
+                  ${buildFaviconHtml(safeUrl, tool.name)}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1-5">
+                      <button type="button" data-action="open-internal" data-id="${escapeHtml(tool.id)}" class="font-extrabold truncate text-brand" style="text-align:right;">${escapeHtml(tool.name)}</button>
+                      <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-visit-id="${escapeHtml(tool.id)}" title="فتح في المتصفح الخارجي" class="visit-link act-btn shrink-0" style="padding:0.15rem 0.4rem;">↗</a>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1-5 mt-1">
+                      <span class="badge badge-brand">${escapeHtml(tool.category)}</span>${extraBadges(tool)}
+                      <span class="badge ${pricing.cls}">${pricing.label}</span>
+                      ${visits > 0 ? `<span class="text-xs text-muted" data-visits-badge="${escapeHtml(tool.id)}">• ${visits}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-action="toggle-pin" data-id="${escapeHtml(tool.id)}" title="${tool.isPinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}" class="icon-btn" style="padding:0.35rem;background:${tool.isPinned ? 'var(--amber-soft)' : 'transparent'};">📌</button>
+                  <button type="button" data-action="toggle-fav" data-id="${escapeHtml(tool.id)}" title="مفضلة" class="icon-btn" style="padding:0.35rem;background:transparent;color:${tool.isFavorite ? '#f59e0b' : 'var(--text-muted)'};font-size:1.15rem;">${tool.isFavorite ? '★' : '☆'}</button>
+                </div>
+              </div>
+
+              ${tool.description ? `<p class="text-sm text-muted line-clamp-3">${escapeHtml(tool.description)}</p>` : ''}
+              ${(tool.tags || []).length ? `<div class="flex flex-wrap gap-1-5">${tool.tags.map(tag => `<button type="button" data-action="filter-tag" data-tag="${escapeHtml(tag)}" class="tag-btn">${escapeHtml(tag)}</button>`).join('')}</div>` : ''}
+              ${buildSnippetsHtml(tool)}
+              ${tuts.length ? `<div class="pt-2 border-t flex flex-wrap gap-1-5">${tuts.map((tut, idx) => extractYouTubeId(tut.url) ? `<button type="button" data-action="open-video" data-id="${escapeHtml(tool.id)}" data-tut-idx="${idx}" class="act-btn act-rose">▶ ${escapeHtml(tut.title || 'شرح')}</button>` : `<a href="${escapeHtml(ensureUrlProtocol(tut.url))}" target="_blank" rel="noopener noreferrer" class="act-btn act-sky">📖 ${escapeHtml(tut.title || 'شرح')} ↗</a>`).join('')}</div>` : ''}
+              ${hasNote && isNoteOpen ? `<div class="note-box">${escapeHtml(tool.note)}</div>` : ''}
+              ${buildMetaBadges(tool) ? `<div class="flex flex-wrap items-center gap-1-5">${buildMetaBadges(tool)}</div>` : ''}
+            </div>
+
+            <div class="pt-2 border-t flex flex-wrap items-center gap-1-5">
+              ${hasNote ? `<button type="button" data-action="toggle-note" data-id="${escapeHtml(tool.id)}" class="act-btn ${isNoteOpen ? 'act-amber' : ''}">📌 ملاحظة</button>` : ''}
+              <button type="button" data-action="share" data-id="${escapeHtml(tool.id)}" class="act-btn act-emerald">مشاركة</button>
+              <button type="button" data-action="copy-url" data-id="${escapeHtml(tool.id)}" class="act-btn">نسخ</button>
+              <button type="button" data-action="edit" data-id="${escapeHtml(tool.id)}" class="act-btn">تعديل</button>
+              <button type="button" data-action="compare-toggle" data-id="${escapeHtml(tool.id)}" class="act-btn ${state.compare.includes(tool.id) ? 'act-brand' : ''}">${state.compare.includes(tool.id) ? '✓ مقارنة' : '＋ مقارنة'}</button>
+              ${tool.isArchived ? `<button type="button" data-action="restore" data-id="${escapeHtml(tool.id)}" class="act-btn act-sky">استعادة</button>` : `<button type="button" data-action="archive" data-id="${escapeHtml(tool.id)}" class="act-btn act-amber">أرشفة</button>`}
+              <button type="button" data-action="delete" data-id="${escapeHtml(tool.id)}" class="act-btn act-rose mr-auto">حذف</button>
+            </div>
+          </article>`;
+      }
+
+      function buildListRowHtml(tool) {
+        const pricing = PRICING_META[tool.pricing] || PRICING_META.free;
+        const safeUrl = ensureUrlProtocol(tool.url), hasNote = Boolean(tool.note && tool.note.trim()), isNoteOpen = state.expandedNotes.has(tool.id);
+        const selected = state.selectedIds.has(tool.id);
+        return `
+          <article class="list-row ${tool.isPinned ? 'is-pinned' : ''} ${selected ? 'is-selected' : ''}">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              ${state.selectMode ? `<input type="checkbox" data-action="bulk-toggle" data-id="${escapeHtml(tool.id)}" ${selected ? 'checked' : ''} style="width:1.15rem;height:1.15rem;accent-color:var(--brand);margin-top:0.35rem;" />` : ''}
+              ${buildFaviconHtml(safeUrl, tool.name, true)}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1-5 flex-wrap">
+                  <button type="button" data-action="open-internal" data-id="${escapeHtml(tool.id)}" class="font-extrabold text-sm truncate text-brand">${escapeHtml(tool.name)}</button>
+                  <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-visit-id="${escapeHtml(tool.id)}" title="فتح خارجي" class="visit-link act-btn" style="padding:0.1rem 0.35rem;">↗</a>
+                  <span class="badge badge-brand">${escapeHtml(tool.category)}</span>${extraBadges(tool)}
+                  <span class="badge ${pricing.cls}">${pricing.label}</span>
+                  ${buildMetaBadges(tool)}
+                </div>
+                ${tool.description ? `<p class="text-xs text-muted truncate mt-1">${escapeHtml(tool.description)}</p>` : ''}
+                ${hasNote && isNoteOpen ? `<div class="note-box mt-2">${escapeHtml(tool.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-1-5 shrink-0">
+              <button type="button" data-action="toggle-pin" data-id="${escapeHtml(tool.id)}" class="act-btn ${tool.isPinned ? 'act-amber' : ''}">📌</button>
+              <button type="button" data-action="toggle-fav" data-id="${escapeHtml(tool.id)}" class="act-btn" style="color:${tool.isFavorite ? '#f59e0b' : 'var(--text-muted)'};">${tool.isFavorite ? '★' : '☆'}</button>
+              ${hasNote ? `<button type="button" data-action="toggle-note" data-id="${escapeHtml(tool.id)}" class="act-btn">📝</button>` : ''}
+              <button type="button" data-action="share" data-id="${escapeHtml(tool.id)}" class="act-btn act-emerald">مشاركة</button>
+              <button type="button" data-action="copy-url" data-id="${escapeHtml(tool.id)}" class="act-btn">نسخ</button>
+              <button type="button" data-action="edit" data-id="${escapeHtml(tool.id)}" class="act-btn">تعديل</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(tool.id)}" class="act-btn act-rose">حذف</button>
+            </div>
+          </article>`;
+      }
+
+      function renderAccordionView(tools) {
+        const groups = new Map();
+        const orderedCats = [...state.categories, UNCAT];
+        orderedCats.forEach(c => groups.set(c, []));
+        tools.forEach(t => {
+          const c = t.category || UNCAT;
+          if (!groups.has(c)) groups.set(c, []);
+          groups.get(c).push(t);
+        });
+        const nonEmpty = [...groups.entries()].filter(([, arr]) => arr.length > 0);
+        if (state.openAccordions.size === 0 && nonEmpty.length > 0) {
+          state.openAccordions.add(nonEmpty[0][0]);
+        }
+        els.toolsContainer.innerHTML = nonEmpty.map(([cat, arr]) => {
+          const isOpen = state.openAccordions.has(cat);
+          return `
+            <div class="acc-group ${isOpen ? 'open' : ''}">
+              <button type="button" data-action="acc-toggle" data-cat="${escapeHtml(cat)}" class="acc-header">
+                <span>${catDot(cat)}${escapeHtml(cat)} <span class="badge badge-brand" style="margin-right:0.35rem;">${arr.length}</span></span>
+                <span class="acc-chevron">▼</span>
+              </button>
+              <div class="acc-body">${arr.map(buildCardHtml).join('')}</div>
+            </div>`;
+        }).join('');
+      }
+
+      // -------------------- التحميل التلقائي أثناء التمرير (Infinite Scroll) --------------------
+      function appendNextBatch() {
+        if (state.view !== 'section' || ['videos', 'collections', 'stats', 'trash'].includes(state.activeTab) || state.settings.viewMode === 'accordion') return;
+        if (state.renderedCount >= state.currentFiltered.length) return;
+        const nextSlice = state.currentFiltered.slice(state.renderedCount, state.renderedCount + PAGE_SIZE);
+        state.renderedCount += nextSlice.length;
+        const html = nextSlice.map(t => state.settings.viewMode === 'grid' ? buildCardHtml(t) : buildListRowHtml(t)).join('');
+        els.toolsContainer.insertAdjacentHTML('beforeend', html);
+        els.scrollSentinel.classList.toggle('hidden', state.renderedCount >= state.currentFiltered.length);
+      }
+
+      function initInfiniteScrollAndTopBtn() {
+        const io = new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting)) appendNextBatch();
+        }, { rootMargin: '250px' });
+        io.observe(els.scrollSentinel);
+
+        window.addEventListener('scroll', () => {
+          els.scrollTopBtn.classList.toggle('visible', window.scrollY > 320);
+        }, { passive: true });
+        els.scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // -------------------- الشروحات والسلة والمجموعات والإحصائيات --------------------
+      const timeToSeconds = (h, m, s) => s === undefined ? Number(h) * 60 + Number(m) : Number(h) * 3600 + Number(m) * 60 + Number(s);
+      const renderVideoNote = (v, ytId) => !ytId ? escapeHtml(v.note) : escapeHtml(v.note).replace(/\b(\d{1,2}):(\d{2})(?::(\d{2}))?\b/g, (full, a, b, c) => `<button type="button" data-action="vid-play" data-id="${escapeHtml(v.id)}" data-start="${c === undefined ? timeToSeconds(a, b) : timeToSeconds(a, b, c)}" class="badge badge-rose">${full}</button>`);
+
+      function renderVideosView() {
+        els.scrollSentinel.classList.add('hidden');
+        const q = normalizeAr(state.searchQuery.trim());
+        const list = state.videos.filter(v => (state.selectedVideoCat === 'الكل' || v.category === state.selectedVideoCat || (v.extraCats || []).includes(state.selectedVideoCat)) && (!q || normalizeAr([v.title, v.note, v.url].join(' ')).includes(q))).sort((a, b) => (Number(a.watched) - Number(b.watched)) || (b.createdAt - a.createdAt));
+        if (!list.length) { els.toolsContainer.innerHTML = ''; els.emptyState.classList.remove('hidden'); els.emptyStateTitle.textContent = 'مكتبة الشروحات فارغة'; els.emptyAddBtn.classList.remove('hidden'); els.resetFiltersBtn.classList.add('hidden'); return; }
+        els.emptyState.classList.add('hidden'); els.toolsContainer.className = 'tools-grid';
+        els.toolsContainer.innerHTML = list.map(v => {
+          const ytId = extractYouTubeId(v.url), id = escapeHtml(v.id), safeUrl = escapeHtml(ensureUrlProtocol(v.url));
+          const thumb = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />` : `<span style="font-size:2.5rem;">🔗</span>`;
+          return `<article class="card" style="padding:0;overflow:hidden;${v.watched ? 'opacity:0.72;' : ''}">
+            <button type="button" data-action="vid-play" data-id="${id}" style="aspect-ratio:16/9;background:var(--bg-muted);display:flex;align-items:center;justify-content:center;width:100%;">${thumb}</button>
+            <div class="flex flex-col gap-2 flex-1" style="padding:0.9rem;">
+              <h3 class="font-extrabold text-sm line-clamp-3">${escapeHtml(v.title || getHostname(v.url) || 'شرح')}</h3>
+              ${v.note ? `<p class="text-xs text-muted">${renderVideoNote(v, ytId)}</p>` : ''}
+              <div class="flex flex-wrap gap-1-5 pt-2" style="margin-top:auto;">
+                <button type="button" data-action="vid-done" data-id="${id}" class="act-btn ${v.watched ? 'act-emerald' : ''}">${v.watched ? '✓ شاهدته' : 'لم أشاهده'}</button>
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="act-btn act-sky">فتح ↗</a>
+                <button type="button" data-action="vid-copy" data-id="${id}" class="act-btn">نسخ</button>
+                <button type="button" data-action="vid-share" data-id="${id}" class="act-btn act-emerald">مشاركة</button>
+                <button type="button" data-action="vid-edit" data-id="${id}" class="act-btn">تعديل</button>
+                <button type="button" data-action="vid-del" data-id="${id}" class="act-btn act-rose">حذف</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      function renderTrashView() {
+        els.scrollSentinel.classList.add('hidden'); els.categoryPillsContainer.innerHTML = ''; els.toolsContainer.className = 'tools-grid';
+        if (!state.trash.length) { els.toolsContainer.innerHTML = ''; els.emptyState.classList.remove('hidden'); els.emptyStateTitle.textContent = 'السلة فارغة'; els.emptyAddBtn.classList.add('hidden'); els.resetFiltersBtn.classList.add('hidden'); return; }
+        els.emptyState.classList.add('hidden');
+        els.toolsContainer.innerHTML = `<div style="grid-column:1/-1;display:flex;justify-content:flex-end;"><button type="button" data-action="trash-empty" data-id="all" class="act-btn act-rose">تفريغ السلة</button></div>` +
+          state.trash.map(t => `<article class="card"><h3 class="font-extrabold text-sm">${escapeHtml(t.name)}</h3><div class="flex gap-2"><button type="button" data-action="trash-restore" data-id="${escapeHtml(t.id)}" class="act-btn act-emerald">استعادة</button><button type="button" data-action="trash-del" data-id="${escapeHtml(t.id)}" class="act-btn act-rose">حذف نهائي</button></div></article>`).join('');
+      }
+
+      function renderCollectionsView() {
+        els.scrollSentinel.classList.add('hidden'); els.categoryPillsContainer.innerHTML = ''; els.emptyState.classList.add('hidden'); els.toolsContainer.className = 'tools-grid';
+        const head = `<div style="grid-column:1/-1;display:flex;justify-content:flex-end;"><button type="button" data-action="col-new" data-id="new" class="btn-primary">＋ مجموعة جديدة</button></div>`;
+        els.toolsContainer.innerHTML = head + (state.collections.length ? state.collections.map(c => {
+          const tools = c.toolIds.map(id => state.tools.find(t => t.id === id)).filter(Boolean);
+          return `<article class="card"><h3 class="font-extrabold text-sm">📁 ${escapeHtml(c.name)} (${tools.length})</h3><ul class="flex flex-col gap-1 text-xs">${tools.slice(0, 6).map(t => `<li><button type="button" data-action="open-internal" data-id="${escapeHtml(t.id)}" class="text-brand font-bold">${escapeHtml(t.name)}</button></li>`).join('') || '<li class="text-muted">فارغة</li>'}</ul><div class="flex gap-1-5"><button type="button" data-action="col-edit" data-id="${escapeHtml(c.id)}" class="act-btn">تعديل</button><button type="button" data-action="col-del" data-id="${escapeHtml(c.id)}" class="act-btn act-rose">حذف</button></div></article>`;
+        }).join('') : '<p style="grid-column:1/-1;text-align:center;padding:2rem;" class="text-sm text-muted">لا توجد مجموعات بعد.</p>');
+      }
+
+      function renderStatsView() {
+        els.scrollSentinel.classList.add('hidden'); els.categoryPillsContainer.innerHTML = ''; els.emptyState.classList.add('hidden'); els.toolsContainer.className = 'stats-grid';
+        const act = state.tools.filter(t => !t.isArchived);
+        let bytes = 0; try { for (const k in localStorage) if (Object.prototype.hasOwnProperty.call(localStorage, k)) bytes += (localStorage[k].length + k.length) * 2; } catch {}
+        const kb = Math.round(bytes / 1024);
+        const tile = (l, v) => `<div class="panel"><div class="font-extrabold text-brand" style="font-size:1.5rem;">${v}</div><div class="text-xs text-muted">${l}</div></div>`;
+        els.toolsContainer.innerHTML = tile('موقع وأداة', act.length) + tile('مثبّت في الأعلى', act.filter(t => t.isPinned).length) + tile('شرح محفوظ', state.videos.length) + tile('في المفضلة', act.filter(t => t.isFavorite).length) + tile('مجموعة', state.collections.length) + tile('المساحة المستخدمة', kb + ' KB');
+      }
+
+      function renderAll() {
+        updateBottomNav(); updateCompareBar(); updateBulkBar();
+        const home = state.view === 'home', isV = state.activeTab === 'videos', isSpecial = ['collections', 'stats', 'trash'].includes(state.activeTab);
+        $('homeView').classList.toggle('hidden', !home); els.homeSearchSection.classList.toggle('hidden', !home);
+        $('filtersSection').classList.toggle('hidden', home); els.toolsContainer.classList.toggle('hidden', home);
+        if (home) { els.emptyState.classList.add('hidden'); els.scrollSentinel.classList.add('hidden'); renderHome(); return; }
+
+        $('sectionTitle').textContent = SECTION_LABELS[state.activeTab] || '';
+        els.searchControlsRow.classList.toggle('hidden', isSpecial);
+        els.toolFiltersGroup.classList.toggle('hidden', isSpecial || isV);
+        els.selectModeBtn.classList.toggle('hidden', isSpecial || isV);
+        $('sortSelect').classList.toggle('hidden', isSpecial || isV);
+        els.activeTagBar.classList.toggle('hidden', !state.activeTags.length || isSpecial || isV);
+
+        if (state.activeTab === 'trash') { renderTrashView(); return; }
+        if (state.activeTab === 'collections') { renderCollectionsView(); return; }
+        if (state.activeTab === 'stats') { renderStatsView(); return; }
+        if (isV) { renderCategoryPills(); renderVideosView(); return; }
+
+        renderCategoryPills(); applyViewModeUI();
+        els.videoOnlyBtn.classList.toggle('active', state.onlyVideoTutorials);
+        if (state.activeTags.length) els.activeTagName.textContent = state.activeTags.join(' + ');
+
+        const filtered = getFilteredTools();
+        state.currentFiltered = filtered;
+        state.renderedCount = Math.min(PAGE_SIZE, filtered.length);
+
+        const hasFilter = Boolean(state.searchQuery || state.selectedCategory !== 'الكل' || state.pricingFilter !== 'all' || state.statusFilter !== 'all' || state.onlyVideoTutorials || state.activeTags.length);
+        if (!filtered.length) {
+          els.toolsContainer.innerHTML = ''; els.scrollSentinel.classList.add('hidden'); els.emptyState.classList.remove('hidden');
+          els.resetFiltersBtn.classList.toggle('hidden', !hasFilter);
+          els.emptyStateTitle.textContent = state.activeTab === 'archive' ? 'الأرشيف فارغ' : 'لا توجد مواقع مطابقة';
+          els.emptyAddBtn.classList.toggle('hidden', state.activeTab === 'archive');
+        } else {
+          els.emptyState.classList.add('hidden');
+          if (state.settings.viewMode === 'accordion') {
+            els.scrollSentinel.classList.add('hidden');
+            renderAccordionView(filtered);
+          } else {
+            const slice = filtered.slice(0, state.renderedCount);
+            els.toolsContainer.innerHTML = slice.map(t => state.settings.viewMode === 'grid' ? buildCardHtml(t) : buildListRowHtml(t)).join('');
+            els.scrollSentinel.classList.toggle('hidden', state.renderedCount >= filtered.length);
+          }
+        }
+      }
+
+      // -------------------- النوافذ وإدارة التصنيفات والمقتطفات --------------------
+      const parseTagsInput = raw => !raw ? [] : [...new Set(raw.split(/[\s,،]+/).map(s => s.trim()).filter(Boolean).map(t => t.startsWith('#') ? t : '#' + t))];
+      function populateCategorySelect(val = '') {
+        els.toolCategoryInput.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (val && state.categories.includes(val)) els.toolCategoryInput.value = val;
+      }
+      function populateVideoCatSelect(val = '') {
+        const sel = $('videoItemCat');
+        sel.innerHTML = '<option value="">بدون تصنيف</option>' + state.videoCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        sel.value = val && state.videoCategories.includes(val) ? val : '';
+      }
+      function renderExtraCatChips() {
+        const p = els.toolCategoryInput.value; state.formExtra = state.formExtra || new Set(); state.formExtra.delete(p);
+        $('toolExtraCats').innerHTML = state.categories.filter(c => c !== p).map(c => `<button type="button" data-xcat="${escapeHtml(c)}" class="act-btn ${state.formExtra.has(c) ? 'act-brand' : ''}">${state.formExtra.has(c) ? '✓ ' : ''}${escapeHtml(c)}</button>`).join('');
+      }
+      function renderVideoExtraChips() {
+        const p = $('videoItemCat').value; state.formVideoExtra = state.formVideoExtra || new Set(); state.formVideoExtra.delete(p);
+        $('videoExtraCats').innerHTML = state.videoCategories.filter(c => c !== p).map(c => `<button type="button" data-vxcat="${escapeHtml(c)}" class="act-btn ${state.formVideoExtra.has(c) ? 'act-brand' : ''}">${state.formVideoExtra.has(c) ? '✓ ' : ''}${escapeHtml(c)}</button>`).join('');
+      }
+      function renderPresetTagsInModal() {
+        const cur = parseTagsInput(els.toolTagsInput.value);
+        els.presetTagsContainer.innerHTML = PRESET_TAGS.map(tag => `<button type="button" data-preset-tag="${tag}" class="act-btn ${cur.includes(tag) ? 'act-brand' : ''}">${tag}</button>`).join('');
+      }
+      function addTutorialRow(title = '', url = '') {
+        const row = document.createElement('div'); row.className = 'tutorial-row flex flex-wrap gap-2 items-center';
+        row.innerHTML = `<input type="text" class="tut-title input flex-1" placeholder="عنوان الشرح" value="${escapeHtml(title)}" /><input type="text" dir="ltr" class="tut-url input flex-1" style="text-align:left;" placeholder="https://youtube.com/..." value="${escapeHtml(url)}" /><button type="button" class="remove-tut-btn act-btn act-rose">حذف</button>`;
+        row.querySelector('.remove-tut-btn').addEventListener('click', () => row.remove());
+        els.tutorialRowsContainer.appendChild(row);
+      }
+      function addSnippetRow(title = '', content = '') {
+        const row = document.createElement('div'); row.className = 'snippet-row flex flex-col gap-1-5';
+        row.style.cssText = 'padding:0.5rem;border-radius:0.65rem;background:var(--bg-card);border:1px solid var(--border);';
+        row.innerHTML = `<div class="flex gap-2"><input type="text" class="snip-title input flex-1" placeholder="اسم المقتطف أو الأمر (مثال: أمر تلخيص)" value="${escapeHtml(title)}" /><button type="button" class="remove-snip-btn act-btn act-rose">حذف</button></div><textarea rows="2" class="snip-content textarea" placeholder="النص أو الأمر الجاهز للنسخ...">${escapeHtml(content)}</textarea>`;
+        row.querySelector('.remove-snip-btn').addEventListener('click', () => row.remove());
+        els.snippetRowsContainer.appendChild(row);
+      }
+      function checkDuplicateUrl() {
+        const cid = els.toolIdInput.value, norm = normalizeUrl(els.toolUrlInput.value);
+        if (!norm) { els.duplicateWarning.classList.add('hidden'); state.duplicateToolId = null; return null; }
+        const ex = state.tools.find(t => t.id !== cid && normalizeUrl(t.url) === norm);
+        if (ex) { state.duplicateToolId = ex.id; els.duplicateWarningText.textContent = `موجود بالفعل باسم "${ex.name}".`; els.duplicateWarning.classList.remove('hidden'); return ex; }
+        state.duplicateToolId = null; els.duplicateWarning.classList.add('hidden'); return null;
+      }
+
+      function openToolModal(tool = null) {
+        els.toolForm.reset(); els.tutorialRowsContainer.innerHTML = ''; els.snippetRowsContainer.innerHTML = '';
+        els.duplicateWarning.classList.add('hidden'); els.fetchMetaStatus.classList.add('hidden');
+        if (tool) {
+          els.toolModalTitle.textContent = 'تعديل بيانات الموقع'; els.toolIdInput.value = tool.id;
+          els.toolUrlInput.value = tool.url || ''; els.toolNameInput.value = tool.name || '';
+          populateCategorySelect(tool.category); els.toolPricingInput.value = tool.pricing || 'free';
+          els.toolDescInput.value = tool.description || ''; els.toolTagsInput.value = (tool.tags || []).join(' '); els.toolNoteInput.value = tool.note || '';
+          $('toolStatusInput').value = tool.status || ''; $('toolRatingInput').value = String(tool.rating || 0);
+          $('toolAltInput').value = tool.alternatives || ''; $('toolRenewInput').value = tool.renewAt || '';
+          $('toolBrokenInput').checked = Boolean(tool.isBroken); $('toolStepsInput').value = (tool.steps || []).join('\n');
+          (tool.tutorials && tool.tutorials.length ? tool.tutorials : [{ title: '', url: '' }]).forEach(t => addTutorialRow(t.title, t.url));
+          (tool.snippets || []).forEach(s => addSnippetRow(s.title, s.content));
+        } else {
+          els.toolModalTitle.textContent = 'إضافة موقع أو أداة جديدة'; els.toolIdInput.value = '';
+          populateCategorySelect(state.selectedCategory !== 'الكل' ? state.selectedCategory : state.categories[0]); addTutorialRow();
+        }
+        renderPresetTagsInModal(); state.formExtra = new Set((tool && tool.extraCats) || []); renderExtraCatChips();
+        els.toolModal.classList.remove('hidden'); setTimeout(() => els.toolUrlInput.focus(), 80);
+      }
+      const closeToolModal = () => els.toolModal.classList.add('hidden');
+
+      function openVideoItemModal(v = null) {
+        $('videoItemForm').reset(); $('videoItemId').value = v ? v.id : ''; $('videoItemUrl').value = v ? v.url : '';
+        $('videoItemTitle').value = v ? v.title : ''; $('videoItemNote').value = v ? v.note : '';
+        populateVideoCatSelect(v ? v.category : (state.selectedVideoCat !== 'الكل' ? state.selectedVideoCat : ''));
+        state.formVideoExtra = new Set((v && v.extraCats) || []); renderVideoExtraChips();
+        $('videoItemModal').classList.remove('hidden');
+      }
+
+      function openVideoModal(title, url, start = 0) {
+        const ytId = extractYouTubeId(url), safeUrl = ensureUrlProtocol(url);
+        if (!ytId) { window.open(safeUrl, '_blank', 'noopener,noreferrer'); return; }
+        const direct = `https://www.youtube.com/watch?v=${ytId}${start > 0 ? '&t=' + start + 's' : ''}`;
+        if (location.protocol === 'file:') { window.open(direct, '_blank', 'noopener,noreferrer'); return; }
+        els.videoModalTitle.textContent = title || 'شرح الفيديو'; els.videoExternalLink.href = direct;
+        els.youtubeIframe.src = `https://www.youtube.com/embed/${ytId}?rel=0${start > 0 ? '&start=' + start : ''}`;
+        els.videoModal.classList.remove('hidden');
+      }
+      const closeVideoModal = () => { els.videoModal.classList.add('hidden'); els.youtubeIframe.src = ''; };
+
+      function openShareModal(tool) {
+        state.activeShareTool = tool;
+        const msg = buildFormattedShareMessage(tool), safeUrl = ensureUrlProtocol(tool.url);
+        els.shareModalTitle.textContent = `مشاركة: ${tool.name}`; els.sharePreviewBox.textContent = msg;
+        els.shareWhatsappLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        els.shareTelegramLink.href = `https://t.me/share/url?url=${encodeURIComponent(safeUrl)}&text=${encodeURIComponent(msg)}`;
+        els.shareNativeBtn.classList.toggle('hidden', typeof navigator.share !== 'function');
+        els.shareModal.classList.remove('hidden');
+      }
+      const closeShareModal = () => { els.shareModal.classList.add('hidden'); state.activeShareTool = null; };
+
+      function renderManageCategories() {
+        els.manageCategoriesList.innerHTML = state.categories.map((cat, idx) => `
+          <div class="flex items-center justify-between gap-2 act-btn" style="padding:0.45rem 0.7rem;">
+            <span class="truncate">${catDot(cat)}${escapeHtml(cat)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-move-cat="${idx}" data-dir="-1" class="act-btn" ${idx === 0 ? 'disabled style="opacity:0.35;"' : ''}>▲</button>
+              <button type="button" data-move-cat="${idx}" data-dir="1" class="act-btn" ${idx === state.categories.length - 1 ? 'disabled style="opacity:0.35;"' : ''}>▼</button>
+              <button type="button" data-color-cat="${escapeHtml(cat)}" style="color:${catColor(cat) || '#94a3b8'};" class="act-btn">●</button>
+              ${state.categories.length > 1 ? `<button type="button" data-del-cat="${escapeHtml(cat)}" class="act-btn act-rose">×</button>` : ''}
+            </div>
+          </div>`).join('');
+      }
+
+      function renderManageVideoCats() {
+        $('manageVideoCatsList').innerHTML = state.videoCategories.map((c, idx) => `
+          <div class="flex items-center justify-between gap-2 act-btn" style="padding:0.45rem 0.7rem;">
+            <span class="truncate">${catDot(c)}${escapeHtml(c)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-move-vcat="${idx}" data-dir="-1" class="act-btn" ${idx === 0 ? 'disabled style="opacity:0.35;"' : ''}>▲</button>
+              <button type="button" data-move-vcat="${idx}" data-dir="1" class="act-btn" ${idx === state.videoCategories.length - 1 ? 'disabled style="opacity:0.35;"' : ''}>▼</button>
+              <button type="button" data-del-vcat="${escapeHtml(c)}" class="act-btn act-rose">×</button>
+            </div>
+          </div>`).join('');
+      }
+
+      function openSettingsModal() {
+        $('showFaviconsToggle').checked = state.settings.showFavicons !== false;
+        renderManageCategories(); renderManageVideoCats();
+        els.gistTokenInput.value = state.settings.gistToken || '';
+        $('gistRememberToken').checked = Boolean(state.settings.gistToken);
+        els.gistIdInput.value = state.settings.gistId || '';
+        els.gistStatusBox.classList.add('hidden');
+        els.settingsModal.classList.remove('hidden');
+      }
+      const closeSettingsModal = () => els.settingsModal.classList.add('hidden');
+
+      function showGistStatus(msg, isErr = false) {
+        els.gistStatusBox.textContent = msg;
+        els.gistStatusBox.style.background = isErr ? 'var(--rose-soft)' : 'var(--emerald-soft)';
+        els.gistStatusBox.style.color = isErr ? 'var(--rose-text)' : 'var(--emerald-text)';
+        els.gistStatusBox.classList.remove('hidden');
+      }
+
+      function exportBackupJson() {
+        state.settings.lastBackup = Date.now(); saveSettings();
+        const payload = { version: 3, exportedAt: new Date().toISOString(), categories: state.categories, tools: state.tools, videos: state.videos, videoCategories: state.videoCategories, collections: state.collections, deleted: state.tombstones };
+        triggerDownload(new File([JSON.stringify(payload, null, 2)], `smart-tools-backup-${todayStr()}.json`, { type: 'application/json' }));
+        showToast('تم تصدير النسخة الاحتياطية بنجاح', 'success');
+      }
+
+      function applyImportedData(parsed, mode = 'merge', silent = false) {
+        const impV = (Array.isArray(parsed.videos) ? parsed.videos : []).map(sanitizeVideo).filter(Boolean);
+        if (mode === 'replace' && Array.isArray(parsed.videos)) state.videos = impV;
+        else {
+          const byV = new Map(state.videos.map(v => [normalizeUrl(v.url), v]));
+          impV.forEach(v => {
+            const n = normalizeUrl(v.url), cur = byV.get(n);
+            if (!cur) {
+              const tomb = state.tombstones['v:' + n];
+              if (!parsed.shared && tomb && tomb > v.updatedAt) return;
+              delete state.tombstones['v:' + n];
+              state.videos.push(v); byV.set(n, v);
+            } else if (!parsed.shared && v.updatedAt > cur.updatedAt) Object.assign(cur, v, { id: cur.id });
+          });
+        }
+        saveVideos();
+        if (Array.isArray(parsed.videoCategories)) parsed.videoCategories.map(c => str(c, 100)).filter(Boolean).forEach(c => { if (!state.videoCategories.includes(c)) state.videoCategories.push(c); });
+        saveVideoCats();
+
+        const impT = Array.isArray(parsed.tools) ? parsed.tools : (Array.isArray(parsed) ? parsed : []);
+        const impC = (Array.isArray(parsed.categories) ? parsed.categories : []).map(c => str(c, 100)).filter(Boolean);
+        if (mode === 'replace') {
+          state.tools = impT.map(sanitizeTool).filter(Boolean);
+          if (impC.length) state.categories = [...new Set(impC)];
+        } else {
+          mergeTools(impT, Boolean(parsed.shared));
+          if (!parsed.shared) applyTombstones(parsed.deleted);
+          if (impC.length) state.categories = [...new Set([...state.categories, ...impC])];
+        }
+        const impCol = (Array.isArray(parsed.collections) ? parsed.collections : []).map(sanitizeCollection).filter(Boolean);
+        if (mode === 'replace' && Array.isArray(parsed.collections)) state.collections = impCol;
+        else impCol.forEach(c => { if (!state.collections.some(x => x.name === c.name)) state.collections.push(c); });
+        saveTools(); saveCategories(); saveCollections(); renderManageCategories(); renderAll();
+        if (!silent) showToast(mode === 'replace' ? 'تم استبدال البيانات بنجاح' : `تم الدمج: ${lastSyncInfo.added} جديد و${lastSyncInfo.updated} محدَّث`, 'success');
+      }
+
+      async function pushToGist(silent = false) {
+        const token = silent ? state.settings.gistToken : els.gistTokenInput.value.trim();
+        const gistId = silent ? state.settings.gistId : els.gistIdInput.value.trim();
+        if (!token) { if (!silent) showGistStatus('يرجى إدخال GitHub Token أولاً.', true); return; }
+        if (!silent) { state.settings.gistToken = $('gistRememberToken').checked ? token : ''; state.settings.gistId = gistId; saveSettings(); showGistStatus('جاري الرفع إلى السحابة...'); }
+        if (gistId) {
+          try {
+            const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers: { Accept: 'application/vnd.github.v3+json', Authorization: `Bearer ${token}` } });
+            if (r.ok) { const d = await r.json(); const f = d.files && d.files['smart_tools_directory.json']; if (f && f.content) applyImportedData(JSON.parse(f.content), 'merge', true); }
+          } catch {}
+        }
+        const payload = { version: 3, updatedAt: new Date().toISOString(), categories: state.categories, tools: state.tools, videos: state.videos, videoCategories: state.videoCategories, collections: state.collections, deleted: state.tombstones };
+        try {
+          const endpoint = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : 'https://api.github.com/gists';
+          const res = await fetch(endpoint, {
+            method: gistId ? 'PATCH' : 'POST',
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ description: 'دليل الأدوات والمواقع الذكي', public: false, files: { 'smart_tools_directory.json': { content: JSON.stringify(payload, null, 2) } } })
+          });
+          if (!res.ok) throw new Error(`خطأ (${res.status})`);
+          const data = await res.json();
+          if (data.id) { state.settings.gistId = data.id; if (!silent) els.gistIdInput.value = data.id; saveSettings(); }
+          if (!silent) { showGistStatus(`تم الرفع السحابي بنجاح! ID: ${data.id}`); showToast('تمت المزامنة السحابية', 'success'); }
+        } catch (err) { if (!silent) showGistStatus(`فشل الرفع السحابي: ${err.message}`, true); }
+      }
+
+      async function pullFromGist() {
+        const token = els.gistTokenInput.value.trim(), gistId = els.gistIdInput.value.trim();
+        if (!gistId) { showGistStatus('يرجى إدخال Gist ID.', true); return; }
+        state.settings.gistToken = $('gistRememberToken').checked ? token : ''; state.settings.gistId = gistId; saveSettings();
+        showGistStatus('جاري الاسترجاع من السحابة...');
+        try {
+          const headers = { Accept: 'application/vnd.github.v3+json' }; if (token) headers.Authorization = `Bearer ${token}`;
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers });
+          if (!res.ok) throw new Error(`خطأ (${res.status})`);
+          const data = await res.json(), file = data.files && data.files['smart_tools_directory.json'];
+          if (!file || !file.content) throw new Error('لم يتم العثور على ملف النسخة داخل Gist.');
+          const parsed = JSON.parse(file.content);
+          showConfirmModal({
+            title: 'استرجاع النسخة السحابية', message: `تم العثور على ${(parsed.tools || []).length} موقع. هل تريد الدمج أم الاستبدال؟`,
+            buttons: [
+              { label: 'إلغاء' },
+              { label: 'دمج', className: 'btn-primary', onClick: () => { applyImportedData(parsed, 'merge'); showGistStatus('تم الدمج بنجاح.'); } },
+              { label: 'استبدال الكل', className: 'btn-danger', onClick: () => { applyImportedData(parsed, 'replace'); showGistStatus('تم الاستبدال بنجاح.'); } }
+            ]
+          });
+        } catch (err) { showGistStatus(`فشل الاسترجاع: ${err.message}`, true); }
+      }
+
+      function updateCompareBar() {
+        const bar = $('compareBar'); state.compare = state.compare.filter(id => state.tools.some(t => t.id === id));
+        const show = state.compare.length > 0 && state.view === 'section' && !state.selectMode;
+        bar.classList.toggle('hidden', !show); $('compareCount').textContent = `${state.compare.length} مختارة للمقارنة`;
+      }
+
+      function openCompare() {
+        const tools = state.compare.map(id => state.tools.find(t => t.id === id)).filter(Boolean);
+        if (tools.length < 2) { showToast('اختر أداتين على الأقل', 'warning'); return; }
+        const rows = [['التصنيف', t => t.category], ['السعر', t => (PRICING_META[t.pricing] || {}).label || ''], ['التقييم', t => t.rating ? '★'.repeat(t.rating) : '—'], ['الوصف', t => t.description || '—']];
+        closeDynamicModals();
+        const box = document.createElement('div'); box.id = 'compareModal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.className = 'modal-backdrop';
+        box.innerHTML = `<div class="modal-box lg animate-modal"><div class="modal-head"><h2 class="font-extrabold">مقارنة الأدوات</h2><button type="button" id="compareClose" class="icon-btn">✕</button></div><div style="overflow:auto;padding:1rem;"><table style="width:100%;border-collapse:collapse;text-align:right;font-size:0.8rem;"><thead><tr><th></th>${tools.map(t => `<th style="padding:0.5rem;border-bottom:1px solid var(--border);">${escapeHtml(t.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th style="padding:0.5rem;border-bottom:1px solid var(--border);color:var(--text-muted);">${r[0]}</th>${tools.map(t => `<td style="padding:0.5rem;border-bottom:1px solid var(--border);">${escapeHtml(r[1](t))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+        document.body.appendChild(box);
+        box.querySelector('#compareClose').addEventListener('click', () => box.remove());
+        box.addEventListener('click', e => { if (e.target === box) box.remove(); });
+      }
+
+      function openCollectionEditor(c) {
+        closeDynamicModals();
+        const box = document.createElement('div'); box.id = 'collectionModal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.className = 'modal-backdrop';
+        const sel = new Set(c ? c.toolIds : []), list = state.tools.filter(t => !t.isArchived);
+        box.innerHTML = `<div class="modal-box sm animate-modal"><div class="modal-head"><h2 class="font-extrabold">${c ? 'تعديل المجموعة' : 'مجموعة جديدة'}</h2><button type="button" id="colClose" class="icon-btn">✕</button></div><div class="modal-body"><input id="colNameInput" type="text" placeholder="اسم المجموعة" value="${escapeHtml(c ? c.name : '')}" class="input" /><div class="flex flex-col gap-1-5" style="max-height:45vh;overflow-y:auto;">${list.map(t => `<label class="flex items-center gap-2 text-sm"><input type="checkbox" data-col-tool="${escapeHtml(t.id)}" ${sel.has(t.id) ? 'checked' : ''} /> ${escapeHtml(t.name)}</label>`).join('')}</div><div class="modal-foot"><button type="button" id="colCancel" class="btn-muted">إلغاء</button><button type="button" id="colSave" class="btn-primary">حفظ</button></div></div></div>`;
+        document.body.appendChild(box);
+        const close = () => box.remove();
+        box.querySelector('#colClose').addEventListener('click', close); box.querySelector('#colCancel').addEventListener('click', close);
+        box.querySelector('#colSave').addEventListener('click', () => {
+          const name = box.querySelector('#colNameInput').value.trim(); if (!name) return;
+          const ids = [...box.querySelectorAll('[data-col-tool]:checked')].map(i => i.dataset.colTool);
+          if (c) { c.name = name; c.toolIds = ids; } else state.collections.push({ id: safeId('', 'col-'), name, toolIds: ids });
+          saveCollections(); close(); renderAll(); showToast('تم حفظ المجموعة', 'success');
+        });
+      }
+
+      // -------------------- ربط الأحداث --------------------
+      function bindEvents() {
+        els.themeToggleBtn.addEventListener('click', () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveSettings(); });
+        [els.openAddModalBtn, els.emptyAddBtn].forEach(b => b.addEventListener('click', () => state.activeTab === 'videos' ? openVideoItemModal(null) : openToolModal(null)));
+        els.resetFiltersBtn.addEventListener('click', () => { state.searchQuery = ''; state.selectedCategory = 'الكل'; state.pricingFilter = 'all'; state.statusFilter = 'all'; state.onlyVideoTutorials = false; state.activeTags = []; els.searchInput.value = ''; els.pricingFilter.value = 'all'; els.statusFilter.value = 'all'; els.clearSearchBtn.classList.add('hidden'); renderAll(); });
+
+        els.closeInAppBtn.addEventListener('click', closeInAppBrowser);
+        els.inAppBrowserModal.addEventListener('click', e => { if (e.target === els.inAppBrowserModal) closeInAppBrowser(); });
+
+        els.homeSearchInput.addEventListener('input', debounce(renderHomeSearch, 180));
+        els.clearHomeSearchBtn.addEventListener('click', () => { els.homeSearchInput.value = ''; renderHomeSearch(); });
+        els.homeSearchResults.addEventListener('click', e => {
+          const tb = e.target.closest('[data-home-tool]');
+          if (tb) { const t = state.tools.find(x => x.id === tb.dataset.homeTool); if (t) openInAppBrowser(t); return; }
+          const vb = e.target.closest('[data-home-vid]');
+          if (vb) { const v = state.videos.find(x => x.id === vb.dataset.homeVid); if (v) openVideoModal(v.title, v.url); }
+        });
+
+        // التعديل الجماعي
+        els.selectModeBtn.addEventListener('click', () => { state.selectMode = !state.selectMode; if (!state.selectMode) state.selectedIds.clear(); renderAll(); });
+        $('bulkCancelBtn').addEventListener('click', () => { state.selectMode = false; state.selectedIds.clear(); renderAll(); });
+        $('bulkSelectAll').addEventListener('click', () => {
+          const list = state.currentFiltered;
+          if (state.selectedIds.size === list.length) state.selectedIds.clear();
+          else list.forEach(t => state.selectedIds.add(t.id));
+          renderAll();
+        });
+        $('bulkMoveBtn').addEventListener('click', () => {
+          if (!state.selectedIds.size) return;
+          const cat = els.bulkCatSelect.value;
+          state.tools.forEach(t => { if (state.selectedIds.has(t.id)) t.category = cat; });
+          const n = state.selectedIds.size; state.selectedIds.clear(); state.selectMode = false;
+          saveTools(); renderAll(); showToast(`تم نقل ${n} أداة إلى "${cat}"`, 'success');
+        });
+        $('bulkArchiveBtn').addEventListener('click', () => {
+          if (!state.selectedIds.size) return;
+          const arch = state.activeTab !== 'archive';
+          state.tools.forEach(t => { if (state.selectedIds.has(t.id)) t.isArchived = arch; });
+          const n = state.selectedIds.size; state.selectedIds.clear(); state.selectMode = false;
+          saveTools(); renderAll(); showToast(arch ? `تمت أرشفة ${n} أداة` : `تمت استعادة ${n} أداة`, 'info');
+        });
+        $('bulkDeleteBtn').addEventListener('click', () => {
+          if (!state.selectedIds.size) return;
+          const ids = new Set(state.selectedIds);
+          state.tools.filter(t => ids.has(t.id)).forEach(t => { state.trash.unshift({ ...t, deletedAt: Date.now() }); markDeleted(t.url); });
+          state.tools = state.tools.filter(t => !ids.has(t.id));
+          state.selectedIds.clear(); state.selectMode = false;
+          saveTools(); saveTrash(); renderAll(); showToast(`تم نقل ${ids.size} أداة إلى السلة`, 'info');
+        });
+
+        // نموذج الأداة
+        els.closeToolModalBtn.addEventListener('click', closeToolModal);
+        els.cancelToolModalBtn.addEventListener('click', closeToolModal);
+        els.toolModal.addEventListener('click', e => { if (e.target === els.toolModal) closeToolModal(); });
+        els.toolUrlInput.addEventListener('input', checkDuplicateUrl);
+        els.toolUrlInput.addEventListener('blur', () => { if (!els.toolIdInput.value) autoFetchMetadata(false); });
+        els.fetchMetaBtn.addEventListener('click', () => autoFetchMetadata(true));
+        els.jumpToDuplicateBtn.addEventListener('click', () => {
+          const dup = state.tools.find(t => t.id === state.duplicateToolId); if (!dup) return;
+          closeToolModal(); openSection(dup.isArchived ? 'archive' : 'all');
+          state.searchQuery = dup.name; els.searchInput.value = dup.name; els.clearSearchBtn.classList.remove('hidden'); renderAll();
+        });
+
+        els.toolForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const url = ensureUrlProtocol(els.toolUrlInput.value), name = els.toolNameInput.value.trim();
+          if (!url || !name) { showToast('يرجى إدخال اسم الموقع ورابطه', 'warning'); return; }
+          if (checkDuplicateUrl()) { showToast('هذا الرابط موجود مسبقاً!', 'warning'); return; }
+          const tutorials = [];
+          els.tutorialRowsContainer.querySelectorAll('.tutorial-row').forEach(r => {
+            const u = ensureUrlProtocol(r.querySelector('.tut-url').value.trim());
+            if (u) tutorials.push({ title: r.querySelector('.tut-title').value.trim() || 'شرح', url: u });
+          });
+          const snippets = [];
+          els.snippetRowsContainer.querySelectorAll('.snippet-row').forEach(r => {
+            const content = r.querySelector('.snip-content').value.trim();
+            if (content) snippets.push({ title: r.querySelector('.snip-title').value.trim() || 'مقتطف', content });
+          });
+          const data = {
+            name, url, category: els.toolCategoryInput.value || state.categories[0], pricing: els.toolPricingInput.value || 'free',
+            description: els.toolDescInput.value.trim(), tags: parseTagsInput(els.toolTagsInput.value), tutorials, snippets, note: els.toolNoteInput.value.trim(),
+            extraCats: [...(state.formExtra || [])].filter(c => c !== els.toolCategoryInput.value),
+            status: $('toolStatusInput').value, rating: Number($('toolRatingInput').value) || 0,
+            alternatives: $('toolAltInput').value.trim(), renewAt: $('toolRenewInput').value,
+            isBroken: $('toolBrokenInput').checked, steps: $('toolStepsInput').value.split('\n').map(x => x.trim()).filter(Boolean)
+          };
+          const editId = els.toolIdInput.value;
+          if (editId) { const i = state.tools.findIndex(t => t.id === editId); if (i !== -1) state.tools[i] = { ...state.tools[i], ...data }; showToast('تم التحديث', 'success'); }
+          else { state.tools.unshift({ id: generateId(), ...data, isFavorite: false, isPinned: false, isArchived: false, visits: 0, createdAt: Date.now() }); showToast('تمت الإضافة', 'success'); }
+          saveTools(); closeToolModal(); renderAll();
+        });
+
+        els.presetTagsContainer.addEventListener('click', e => {
+          const b = e.target.closest('[data-preset-tag]'); if (!b) return;
+          let cur = parseTagsInput(els.toolTagsInput.value);
+          cur = cur.includes(b.dataset.presetTag) ? cur.filter(t => t !== b.dataset.presetTag) : [...cur, b.dataset.presetTag];
+          els.toolTagsInput.value = cur.join(' '); renderPresetTagsInModal();
+        });
+        els.addSnippetRowBtn.addEventListener('click', () => addSnippetRow());
+        els.addTutorialRowBtn.addEventListener('click', () => addTutorialRow());
+        els.toolCategoryInput.addEventListener('change', renderExtraCatChips);
+        $('toolExtraCats').addEventListener('click', e => { const b = e.target.closest('[data-xcat]'); if (!b) return; state.formExtra.has(b.dataset.xcat) ? state.formExtra.delete(b.dataset.xcat) : state.formExtra.add(b.dataset.xcat); renderExtraCatChips(); });
+
+        const debouncedSearch = debounce(() => renderAll(), 180);
+        els.searchInput.addEventListener('input', e => { state.searchQuery = e.target.value; els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery); debouncedSearch(); });
+        els.clearSearchBtn.addEventListener('click', () => { state.searchQuery = ''; els.searchInput.value = ''; els.clearSearchBtn.classList.add('hidden'); renderAll(); });
+        els.videoOnlyBtn.addEventListener('click', () => { state.onlyVideoTutorials = !state.onlyVideoTutorials; renderAll(); });
+        els.pricingFilter.addEventListener('change', e => { state.pricingFilter = e.target.value; renderAll(); });
+        els.statusFilter.addEventListener('change', e => { state.statusFilter = e.target.value; renderAll(); });
+        $('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; renderAll(); });
+        els.viewGridBtn.addEventListener('click', () => { state.settings.viewMode = 'grid'; saveSettings(); renderAll(); });
+        els.viewListBtn.addEventListener('click', () => { state.settings.viewMode = 'list'; saveSettings(); renderAll(); });
+        els.viewAccBtn.addEventListener('click', () => { state.settings.viewMode = 'accordion'; saveSettings(); renderAll(); });
+        els.clearTagFilterBtn.addEventListener('click', () => { state.activeTags = []; renderAll(); });
+
+        els.categoryPillsContainer.addEventListener('click', e => {
+          const addBtn = e.target.closest('[data-add-cat]'); if (addBtn) { startInlineCat(addBtn); return; }
+          const pill = e.target.closest('.cat-pill');
+          if (pill) { if (state.activeTab === 'videos') state.selectedVideoCat = pill.dataset.cat; else state.selectedCategory = pill.dataset.cat; renderAll(); }
+        });
+
+        $('homeView').addEventListener('click', e => {
+          const b = e.target.closest('[data-section]'); if (!b) return;
+          const sec = b.dataset.section;
+          if (sec === '__backup') { exportBackupJson(); renderAll(); }
+          else if (sec === '__clip_add') { const u = clipUrl; clipUrl = ''; receiveShared(u); renderAll(); }
+          else if (sec === '__clip_no') { state.settings.clipDismissed = clipUrl; clipUrl = ''; saveSettings(); renderAll(); }
+          else openSection(sec);
+        });
+
+        $('backHomeBtn').addEventListener('click', () => { if (history.state && history.state.section) history.back(); else goHome(); });
+        $('bottomNav').addEventListener('click', e => {
+          const b = e.target.closest('[data-nav]'); if (!b) return;
+          const k = b.dataset.nav;
+          if (k === 'home') goHome();
+          else if (k === 'add') state.view === 'section' && state.activeTab === 'videos' ? openVideoItemModal(null) : openToolModal(null);
+          else openSection(k);
+        });
+
+        $('compareGo').addEventListener('click', openCompare);
+        $('compareClear').addEventListener('click', () => { state.compare = []; renderAll(); });
+
+        els.toolsContainer.addEventListener('click', e => {
+          const visitLink = e.target.closest('a.visit-link[data-visit-id]');
+          if (visitLink) {
+            const t = state.tools.find(x => x.id === visitLink.dataset.visitId);
+            if (t) { t.visits = getToolVisits(t) + 1; t.lastVisited = Date.now(); saveTools(); }
+            return;
+          }
+          const target = e.target.closest('[data-action]'); if (!target) return;
+          const { action, id } = target.dataset;
+
+          if (action === 'acc-toggle') {
+            const c = target.dataset.cat;
+            state.openAccordions.has(c) ? state.openAccordions.delete(c) : state.openAccordions.add(c);
+            renderAll(); return;
+          }
+          if (action === 'bulk-toggle') { state.selectedIds.has(id) ? state.selectedIds.delete(id) : state.selectedIds.add(id); renderAll(); return; }
+          if (action === 'filter-tag') { const tg = target.dataset.tag, i = state.activeTags.indexOf(tg); i >= 0 ? state.activeTags.splice(i, 1) : state.activeTags.push(tg); renderAll(); return; }
+          if (action === 'compare-toggle') { const i = state.compare.indexOf(id); i >= 0 ? state.compare.splice(i, 1) : (state.compare.length < 4 ? state.compare.push(id) : showToast('الحد الأقصى 4 أدوات', 'warning')); renderAll(); return; }
+          if (action === 'col-new') { openCollectionEditor(null); return; }
+          if (action.startsWith('col-')) { const c = state.collections.find(x => x.id === id); if (!c) return; if (action === 'col-edit') openCollectionEditor(c); else { state.collections = state.collections.filter(x => x.id !== id); saveCollections(); renderAll(); } return; }
+          if (action.startsWith('trash-')) {
+            if (action === 'trash-restore') { const t = state.trash.find(x => x.id === id); if (!t) return; const { deletedAt, ...tool } = t; state.tools.unshift(tool); state.trash = state.trash.filter(x => x.id !== id); saveTools(); saveTrash(); renderAll(); }
+            else if (action === 'trash-del') { state.trash = state.trash.filter(x => x.id !== id); saveTrash(); cleanOrphanedCollectionIds(); renderAll(); }
+            else { state.trash = []; saveTrash(); cleanOrphanedCollectionIds(); renderAll(); }
+            return;
+          }
+          if (action.startsWith('vid-')) {
+            const v = state.videos.find(x => x.id === id); if (!v) return;
+            if (action === 'vid-play') openVideoModal(v.title, v.url, Number(target.dataset.start || 0));
+            else if (action === 'vid-done') { v.watched = !v.watched; saveVideos(); renderAll(); }
+            else if (action === 'vid-copy') copyToClipboard(ensureUrlProtocol(v.url), 'تم نسخ الرابط');
+            else if (action === 'vid-share') openShareModal({ name: v.title || 'شرح محفوظ', url: v.url, description: v.note || '', tutorials: [] });
+            else if (action === 'vid-edit') openVideoItemModal(v);
+            else if (action === 'vid-del') { state.videos = state.videos.filter(x => x.id !== id); saveVideos(); renderAll(); }
+            return;
+          }
+
+          const tool = state.tools.find(t => t.id === id); if (!tool) return;
+          if (action === 'open-internal') openInAppBrowser(tool);
+          else if (action === 'copy-snippet') {
+            const sn = (tool.snippets || [])[Number(target.dataset.snipIdx || 0)];
+            if (sn) copyToClipboard(sn.content, `تم نسخ "${sn.title}"`);
+          }
+          else if (action === 'toggle-pin') {
+            if (!tool.isPinned && state.tools.filter(t => t.isPinned && !t.isArchived).length >= MAX_PINNED) {
+              showToast(`الحد الأقصى للتثبيت هو ${MAX_PINNED} أداة`, 'warning'); return;
+            }
+            tool.isPinned = !tool.isPinned; saveTools(); renderAll();
+            showToast(tool.isPinned ? 'تم التثبيت في الأعلى 📌' : 'تم إلغاء التثبيت', 'info');
+          }
+          else if (action === 'toggle-fav') { tool.isFavorite = !tool.isFavorite; saveTools(); renderAll(); }
+          else if (action === 'toggle-note') { state.expandedNotes.has(id) ? state.expandedNotes.delete(id) : state.expandedNotes.add(id); renderAll(); }
+          else if (action === 'open-video') { const tut = (tool.tutorials || [])[Number(target.dataset.tutIdx || 0)]; if (tut) openVideoModal(tut.title, tut.url); }
+          else if (action === 'copy-url') copyToClipboard(ensureUrlProtocol(tool.url), 'تم نسخ الرابط');
+          else if (action === 'share') openShareModal(tool);
+          else if (action === 'edit') openToolModal(tool);
+          else if (action === 'archive') { tool.isArchived = true; saveTools(); renderAll(); }
+          else if (action === 'restore') { tool.isArchived = false; saveTools(); renderAll(); }
+          else if (action === 'delete') {
+            state.tools = state.tools.filter(t => t.id !== id); state.trash.unshift({ ...tool, deletedAt: Date.now() });
+            markDeleted(tool.url); saveTools(); saveTrash(); renderAll();
+            showUndoToast(`حُذفت "${tool.name}"`, () => { state.trash = state.trash.filter(x => x.id !== id); state.tools.unshift(tool); saveTools(); saveTrash(); renderAll(); });
+          }
+        });
+
+        // الإعدادات والنسخ الاحتياطي والتصدير
+        els.openSettingsBtn.addEventListener('click', openSettingsModal);
+        els.closeSettingsModalBtn.addEventListener('click', closeSettingsModal);
+        els.settingsModal.addEventListener('click', e => { if (e.target === els.settingsModal) closeSettingsModal(); });
+        $('showFaviconsToggle').addEventListener('change', e => { state.settings.showFavicons = e.target.checked; saveSettings(); renderAll(); });
+        els.exportJsonBtn.addEventListener('click', exportBackupJson);
+        els.exportHtmlBtn.addEventListener('click', exportReadableHtml);
+
+        $('copyBackupBtn').addEventListener('click', () => {
+          const text = JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), categories: state.categories, tools: state.tools, videos: state.videos, videoCategories: state.videoCategories, collections: state.collections, deleted: state.tombstones });
+          state.settings.lastBackup = Date.now(); saveSettings();
+          copyToClipboard(text, 'تم نسخ البيانات، الصقها في أي مكان للحفظ');
+        });
+        $('pasteBackupBtn').addEventListener('click', () => $('pasteBackupBox').classList.toggle('hidden'));
+        $('pasteBackupApply').addEventListener('click', () => {
+          const ta = $('pasteBackupText');
+          try {
+            const parsed = JSON.parse(ta.value.trim());
+            if (!parsed || typeof parsed !== 'object') throw new Error('bad');
+            applyImportedData(parsed, 'merge'); ta.value = ''; $('pasteBackupBox').classList.add('hidden');
+          } catch { showToast('البيانات الملصوقة غير صالحة', 'error'); }
+        });
+
+        els.importJsonInput.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              showConfirmModal({
+                title: 'استيراد نسخة احتياطية', message: 'هل تريد دمج البيانات مع الحالية أم استبدالها بالكامل؟',
+                buttons: [
+                  { label: 'إلغاء' },
+                  { label: 'دمج', className: 'btn-primary', onClick: () => applyImportedData(parsed, 'merge') },
+                  { label: 'استبدال الكل', className: 'btn-danger', onClick: () => applyImportedData(parsed, 'replace') }
+                ]
+              });
+            } catch { showToast('ملف JSON غير صالح', 'error'); }
+            finally { els.importJsonInput.value = ''; }
+          };
+          reader.readAsText(file);
+        });
+
+        $('bookmarksInput').addEventListener('change', async e => {
+          const f = e.target.files[0]; if (!f) return;
+          const doc = new DOMParser().parseFromString(await f.text(), 'text/html');
+          const seen = new Set([...state.tools, ...state.videos].map(x => normalizeUrl(x.url)));
+          let added = 0;
+          doc.querySelectorAll('a[href]').forEach(a => {
+            const href = a.getAttribute('href') || ''; if (!/^https?:/i.test(href)) return;
+            const n = normalizeUrl(href); if (!n || seen.has(n)) return; seen.add(n);
+            if (extractYouTubeId(href)) { state.videos.unshift({ id: safeId('', 'vid-'), url: href, title: str(a.textContent, 200), note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); }
+            else {
+              if (!state.categories.includes(UNCAT)) state.categories.push(UNCAT);
+              state.tools.unshift(sanitizeTool({ url: href, name: str(a.textContent, 200), category: UNCAT }));
+            }
+            added++;
+          });
+          e.target.value = ''; saveTools(); saveVideos(); saveCategories(); renderAll();
+          showToast(added ? `تم استيراد ${added} رابط من المفضلة` : 'لا توجد روابط جديدة', added ? 'success' : 'warning');
+        });
+
+        $('bulkAddBtn').addEventListener('click', () => {
+          const box = $('bulkLinksInput'); if (!box.value.trim()) return;
+          const tokens = box.value.split(/\s+/).map(t => t.trim()).filter(t => /^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}/i.test(t));
+          const seen = new Set([...state.tools, ...state.videos].map(x => normalizeUrl(x.url)));
+          let tc = 0, vc = 0;
+          tokens.forEach(t => {
+            const n = normalizeUrl(t); if (!n || seen.has(n)) return; seen.add(n);
+            const url = ensureUrlProtocol(t);
+            if (extractYouTubeId(url)) { state.videos.unshift({ id: safeId('', 'vid-'), url, title: '', note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); vc++; }
+            else {
+              if (!state.categories.includes(UNCAT)) state.categories.push(UNCAT);
+              const host = getHostname(url).replace(/^www\./, '');
+              state.tools.unshift(sanitizeTool({ url, name: host.charAt(0).toUpperCase() + host.slice(1), category: UNCAT }));
+              tc++;
+            }
+          });
+          box.value = ''; saveTools(); saveVideos(); saveCategories(); renderAll();
+          showToast(`أُضيف ${tc} موقع و${vc} شرح`, 'success');
+        });
+
+        els.addCategoryBtn.addEventListener('click', () => {
+          const v = els.newCategoryInput.value.trim(); if (!v || state.categories.includes(v)) return;
+          state.categories.push(v); saveCategories(); els.newCategoryInput.value = ''; renderManageCategories(); renderCategoryPills();
+        });
+        els.manageCategoriesList.addEventListener('click', e => {
+          const mv = e.target.closest('[data-move-cat]'); if (mv) { moveCategory(state.categories, Number(mv.dataset.moveCat), Number(mv.dataset.dir), saveCategories); return; }
+          const cl = e.target.closest('[data-color-cat]'); if (cl) {
+            const cur = CAT_PALETTE.indexOf(catColor(cl.dataset.colorCat));
+            const next = cur + 1 >= CAT_PALETTE.length ? '' : CAT_PALETTE[cur + 1];
+            state.settings.catColors = state.settings.catColors || {};
+            if (next) state.settings.catColors[cl.dataset.colorCat] = next; else delete state.settings.catColors[cl.dataset.colorCat];
+            saveSettings(); renderManageCategories(); renderCategoryPills(); return;
+          }
+          const dl = e.target.closest('[data-del-cat]'); if (dl && state.categories.length > 1) { state.categories = state.categories.filter(c => c !== dl.dataset.delCat); reassignCategory(dl.dataset.delCat); saveCategories(); renderManageCategories(); renderAll(); }
+        });
+        $('manageVideoCatsList').addEventListener('click', e => {
+          const mv = e.target.closest('[data-move-vcat]'); if (mv) { moveCategory(state.videoCategories, Number(mv.dataset.moveVcat), Number(mv.dataset.dir), saveVideoCats); return; }
+          const dl = e.target.closest('[data-del-vcat]'); if (dl) { state.videoCategories = state.videoCategories.filter(c => c !== dl.dataset.delVcat); saveVideoCats(); renderManageVideoCats(); renderAll(); }
+        });
+
+        els.gistPushBtn.addEventListener('click', () => pushToGist(false));
+        els.gistPullBtn.addEventListener('click', pullFromGist);
+        els.closeVideoModalBtn.addEventListener('click', closeVideoModal);
+        els.closeShareModalBtn.addEventListener('click', closeShareModal);
+        els.shareCopyFormattedBtn.addEventListener('click', () => { if (state.activeShareTool) copyToClipboard(buildFormattedShareMessage(state.activeShareTool), 'تم النسخ'); });
+        els.shareNativeBtn.addEventListener('click', async () => {
+          if (!state.activeShareTool || typeof navigator.share !== 'function') return;
+          try { await navigator.share({ title: state.activeShareTool.name, text: buildFormattedShareMessage(state.activeShareTool), url: ensureUrlProtocol(state.activeShareTool.url) }); } catch {}
+        });
+
+        $('videoItemClose').addEventListener('click', () => $('videoItemModal').classList.add('hidden'));
+        $('videoItemCancel').addEventListener('click', () => $('videoItemModal').classList.add('hidden'));
+        $('videoItemCat').addEventListener('change', renderVideoExtraChips);
+        $('videoExtraCats').addEventListener('click', e => { const b = e.target.closest('[data-vxcat]'); if (!b) return; state.formVideoExtra.has(b.dataset.vxcat) ? state.formVideoExtra.delete(b.dataset.vxcat) : state.formVideoExtra.add(b.dataset.vxcat); renderVideoExtraChips(); });
+        $('videoItemForm').addEventListener('submit', e => {
+          e.preventDefault(); const url = ensureUrlProtocol($('videoItemUrl').value); if (!url) return;
+          const id = $('videoItemId').value, data = { url, title: $('videoItemTitle').value.trim(), note: $('videoItemNote').value.trim(), category: $('videoItemCat').value, extraCats: [...(state.formVideoExtra || [])] };
+          if (id) { const v = state.videos.find(x => x.id === id); if (v) Object.assign(v, data); }
+          else state.videos.unshift({ id: safeId('', 'vid-'), ...data, watched: false, createdAt: Date.now() });
+          saveVideos(); $('videoItemModal').classList.add('hidden'); renderAll();
+        });
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+      }
+
+      const titleTried = new Set();
+      async function fillMissingTitles() {
+        if (!navigator.onLine) return;
+        const todo = state.videos.filter(v => !v.title && extractYouTubeId(v.url) && !titleTried.has(v.id)).slice(0, 10);
+        for (const v of todo) {
+          titleTried.add(v.id);
+          try { const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(v.url)); if (r.ok) { const d = await r.json(); if (d && d.title) { v.title = d.title; saveVideos(); renderAll(); } } } catch {}
+        }
+      }
+
+      let lastAutoSync = 0, autoSyncing = false;
+      async function autoSync(force) {
+        const st = state.settings;
+        if (autoSyncing || !st.gistToken || !st.gistId || !navigator.onLine) return;
+        if (!force && Date.now() - lastAutoSync < 10 * 60 * 1000) return;
+        autoSyncing = true; lastAutoSync = Date.now();
+        try { await pushToGist(true); } finally { autoSyncing = false; }
+      }
+
+      loadState();
+      state.tools.forEach(t => toolSnap.set(t.id, snapOf(t)));
+      state.videos.forEach(v => vidSnap.set(v.id, JSON.stringify({ ...v, updatedAt: 0 })));
+      applyTheme(); bindEvents(); initDialogA11y(); initInfiniteScrollAndTopBtn(); setupShareReceiver(); renderAll(); fillMissingTitles();
+      setTimeout(() => autoSync(true), 2000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(false); });
+      window.addEventListener('online', () => autoSync(false));
+    })();
+  </script>
+</body>
+</html>
