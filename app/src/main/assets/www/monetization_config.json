@@ -1,0 +1,17 @@
+{
+  "model": "free",
+  "applovin": {
+    "sdkKey": "",
+    "bannerId": "",
+    "interstitialId": "",
+    "rewardedId": "",
+    "appOpenId": "",
+    "nativeId": ""
+  },
+  "billing": {
+    "publicKey": "",
+    "productIds": [],
+    "subscriptionIds": []
+  },
+  "securityLevel": "standard"
+}
