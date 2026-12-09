@@ -28,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private ValueCallback<Uri[]> uploadMessage;
     private final static int FILECHOOSER_RESULTCODE = 1001;
     private SharedPreferences securePrefs;
+    private String pendingSharedText = null;
 
 
     public class AndroidBridge {
@@ -116,6 +117,44 @@ public class MainActivity extends AppCompatActivity {
 
         setupClients();
         webView.loadUrl("file:///android_asset/www/index.html");
+        handleIncomingShareIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIncomingShareIntent(intent);
+    }
+
+    private void handleIncomingShareIntent(Intent intent) {
+        if (intent != null && Intent.ACTION_SEND.equals(intent.getAction()) && "text/plain".equals(intent.getType())) {
+            String shared = intent.getStringExtra(Intent.EXTRA_TEXT);
+            String subject = intent.getStringExtra(Intent.EXTRA_SUBJECT);
+            if (shared != null && !shared.trim().isEmpty()) {
+                if (subject != null && !subject.trim().isEmpty() && !shared.contains(subject.trim())) {
+                    pendingSharedText = subject.trim() + " " + shared.trim();
+                } else {
+                    pendingSharedText = shared.trim();
+                }
+                dispatchSharedTextToWeb();
+            }
+        }
+    }
+
+    private void dispatchSharedTextToWeb() {
+        if (pendingSharedText != null && webView != null) {
+            final String textToSend = pendingSharedText;
+            String escaped = org.json.JSONObject.quote(textToSend);
+            String js = "(function(){ if(typeof window.receiveSharedText === 'function'){ window.receiveSharedText(" + escaped + "); return 'ok'; } else if(typeof window.handleSharedText === 'function'){ window.handleSharedText(" + escaped + "); return 'ok'; } return 'wait'; })()";
+            webView.post(() -> {
+                webView.evaluateJavascript(js, value -> {
+                    if (value != null && value.contains("ok")) {
+                        pendingSharedText = null;
+                    }
+                });
+            });
+        }
     }
 
     private void initEncryptedStorage() {
@@ -203,6 +242,7 @@ public class MainActivity extends AppCompatActivity {
                 if (splashView != null && splashView.getVisibility() == View.VISIBLE) {
                     splashView.animate().alpha(0f).setDuration(400).withEndAction(() -> splashView.setVisibility(View.GONE));
                 }
+                dispatchSharedTextToWeb();
             }
         });
 
