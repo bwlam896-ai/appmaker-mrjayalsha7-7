@@ -93,11 +93,11 @@ jobs:
           BUILD_TOOLS_DIR=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           find app/build/outputs/apk/release -name "*.apk" | while read APK_FILE; do
             $BUILD_TOOLS_DIR/zipalign -v -p 4 "$APK_FILE" aligned.apk || cp "$APK_FILE" aligned.apk
-            $BUILD_TOOLS_DIR/apksigner sign --ks release.keystore --ks-pass pass:appmaker123 --key-pass pass:appmaker123 --out "mrjayalsha7-v1.0.0.apk" aligned.apk
+            $BUILD_TOOLS_DIR/apksigner sign --ks release.keystore --ks-pass pass:appmaker123 --key-pass pass:appmaker123 --out "mrjayalsha7-v1.0.1.apk" aligned.apk
             break
           done
           find app/build/outputs/bundle/release -name "*.aab" | while read AAB_FILE; do
-            cp "$AAB_FILE" "mrjayalsha7-v1.0.0.aab"
+            cp "$AAB_FILE" "mrjayalsha7-v1.0.1.aab"
             break
           done
 
@@ -105,11 +105,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/heads/')
         with:
-          tag_name: v1.0.0
-          name: "mrjayalsha7 v1.0.0 (Official Release)"
+          tag_name: v1.0.1
+          name: "mrjayalsha7 v1.0.1 (Official Release)"
           files: |
-            mrjayalsha7-v1.0.0.apk
-            mrjayalsha7-v1.0.0.aab
+            mrjayalsha7-v1.0.1.apk
+            mrjayalsha7-v1.0.1.aab
             release.keystore
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
