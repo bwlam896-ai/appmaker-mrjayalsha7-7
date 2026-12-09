@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
         AndroidBridge(Context c) { mContext = c; }
 
         @JavascriptInterface
-        public void showToast(String toast) { Toast.makeText(mContext, Toast.LENGTH_SHORT).show(); }
+        public void showToast(String toast) { Toast.makeText(mContext, toast, Toast.LENGTH_SHORT).show(); }
 
         @JavascriptInterface
         public void vibrate(long milliseconds) {
@@ -228,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void runActivityResult(int requestCode, int resultCode, Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == FILECHOOSER_RESULTCODE) {
             if (uploadMessage == null) return;
             uploadMessage.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
