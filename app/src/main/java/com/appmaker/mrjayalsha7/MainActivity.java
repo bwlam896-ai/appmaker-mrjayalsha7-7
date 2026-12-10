@@ -3,6 +3,8 @@ package com.appmaker.mrjayalsha7;
 import android.annotation.SuppressLint;
 import androidx.appcompat.app.AppCompatActivity;
 import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -10,8 +12,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Message;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.View;
 import android.webkit.*;
 import android.widget.FrameLayout;
@@ -19,6 +24,9 @@ import android.widget.Toast;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKeys;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
@@ -37,6 +45,11 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void showToast(String toast) { Toast.makeText(mContext, toast, Toast.LENGTH_SHORT).show(); }
+
+        @JavascriptInterface
+        public void saveBase64File(String base64Data, String fileName, String mimeType) {
+            MainActivity.this.saveBase64ToDownloads(base64Data, fileName, mimeType);
+        }
 
         @JavascriptInterface
         public void vibrate(long milliseconds) {
@@ -111,6 +124,8 @@ public class MainActivity extends AppCompatActivity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setAllowFileAccessFromFileURLs(true);
         s.setAllowUniversalAccessFromFileURLs(true);
+        s.setSupportMultipleWindows(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
 
         webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
         webView.addJavascriptInterface(new AndroidBridge(this), "AppMaker");
@@ -157,6 +172,77 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void saveBase64ToDownloads(String base64Data, String fileName, String mimeType) {
+        try {
+            String cleanBase64 = base64Data;
+            if (cleanBase64 != null && cleanBase64.contains(",")) {
+                cleanBase64 = cleanBase64.substring(cleanBase64.indexOf(",") + 1);
+            }
+            byte[] fileBytes = Base64.decode(cleanBase64, Base64.DEFAULT);
+            String safeName = (fileName != null && !fileName.trim().isEmpty()) ? fileName.trim() : ("backup_" + System.currentTimeMillis());
+            String safeMime = (mimeType != null && !mimeType.trim().isEmpty()) ? mimeType.trim() : "application/octet-stream";
+            if (!safeName.contains(".")) {
+                if (safeMime.contains("json")) safeName += ".json";
+                else if (safeMime.contains("html")) safeName += ".html";
+                else if (safeMime.contains("text")) safeName += ".txt";
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                values.put(MediaStore.Downloads.MIME_TYPE, safeMime);
+                values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (uri != null) {
+                    try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                        if (out != null) out.write(fileBytes);
+                    }
+                }
+            } else {
+                File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                if (!dir.exists()) dir.mkdirs();
+                File file = new File(dir, safeName);
+                try (FileOutputStream fos = new FileOutputStream(file)) {
+                    fos.write(fileBytes);
+                }
+            }
+            final String finalName = safeName;
+            runOnUiThread(() -> Toast.makeText(getApplicationContext(), "تم حفظ الملف في التنزيلات: " + finalName, Toast.LENGTH_LONG).show());
+        } catch (Exception e) {
+            runOnUiThread(() -> Toast.makeText(getApplicationContext(), "تعذر حفظ الملف: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+        }
+    }
+
+    private boolean handleExternalOrDeepLink(String url) {
+        if (url == null || url.trim().isEmpty()) return false;
+        String lower = url.toLowerCase();
+        if (lower.startsWith("file://") || lower.startsWith("about:") || lower.startsWith("javascript:") || lower.startsWith("https://appassets.androidplatform.net")) {
+            return false;
+        }
+        if (lower.startsWith("intent://")) {
+            try {
+                Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                if (intent != null) {
+                    try {
+                        startActivity(intent);
+                        return true;
+                    } catch (ActivityNotFoundException e) {
+                        String fallbackUrl = intent.getStringExtra("browser_fallback_url");
+                        if (fallbackUrl != null && !fallbackUrl.isEmpty()) {
+                            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(fallbackUrl)));
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+            return true;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Exception ignored) {}
+        return true;
+    }
+
     private void initEncryptedStorage() {
         try {
             String masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC);
@@ -193,12 +279,21 @@ public class MainActivity extends AppCompatActivity {
         webView.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimeType, long contentLength) {
+                String fileName = URLUtil.guessFileName(url, contentDisposition, mimeType);
+                if (url != null && url.startsWith("blob:")) {
+                    String js = "(function(){ fetch(" + org.json.JSONObject.quote(url) + ").then(function(r){ return r.blob(); }).then(function(b){ var fr = new FileReader(); fr.onloadend = function(){ if(window.AndroidBridge && window.AndroidBridge.saveBase64File){ window.AndroidBridge.saveBase64File(fr.result, " + org.json.JSONObject.quote(fileName) + ", b.type || " + org.json.JSONObject.quote(mimeType != null ? mimeType : "application/octet-stream") + "); } }; fr.readAsDataURL(b); }).catch(function(){}); })();";
+                    webView.post(() -> webView.evaluateJavascript(js, null));
+                    return;
+                }
+                if (url != null && url.startsWith("data:")) {
+                    saveBase64ToDownloads(url, fileName, mimeType);
+                    return;
+                }
                 try {
                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
                     request.setMimeType(mimeType);
                     request.addRequestHeader("User-Agent", userAgent);
                     request.setDescription("جارٍ تنزيل الملف...");
-                    String fileName = URLUtil.guessFileName(url, contentDisposition, mimeType);
                     request.setTitle(fileName);
                     request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
@@ -224,16 +319,14 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                String url = request.getUrl().toString();
-                if (url.startsWith("tel:") || url.startsWith("mailto:") || url.startsWith("whatsapp:") || url.startsWith("market:")) {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                        return true;
-                    } catch (Exception e) {
-                        return false;
-                    }
-                }
-                return false;
+                if (request == null || request.getUrl() == null) return false;
+                if (!request.isForMainFrame()) return false;
+                return handleExternalOrDeepLink(request.getUrl().toString());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleExternalOrDeepLink(url);
             }
 
             @Override
@@ -247,6 +340,30 @@ public class MainActivity extends AppCompatActivity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                WebView tempWebView = new WebView(MainActivity.this);
+                tempWebView.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView wv, WebResourceRequest req) {
+                        if (req != null && req.getUrl() != null) {
+                            handleExternalOrDeepLink(req.getUrl().toString());
+                        }
+                        wv.destroy();
+                        return true;
+                    }
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView wv, String url) {
+                        handleExternalOrDeepLink(url);
+                        wv.destroy();
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(tempWebView);
+                resultMsg.sendToTarget();
+                return true;
+            }
             @Override
             public void onPermissionRequest(final PermissionRequest request) { request.grant(request.getResources()); }
             @Override
