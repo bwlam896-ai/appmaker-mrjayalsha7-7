@@ -1170,6 +1170,22 @@
         return m ? m[1] : null;
       }
 
+      function isVideoUrl(raw) {
+        if (!raw) return false;
+        if (extractYouTubeId(raw)) return true;
+        const u = ensureUrlProtocol(raw).toLowerCase();
+        return /(?:facebook\.com\/(?:reel|reels|watch|share\/[vr]|[^\s]*\/videos\/)|fb\.watch\/|tiktok\.com\/|instagram\.com\/(?:reel|reels|tv)\/|vimeo\.com\/\d+|dailymotion\.com\/video\/)/i.test(u);
+      }
+
+      function getVideoPlatformMeta(raw) {
+        const u = ensureUrlProtocol(raw).toLowerCase();
+        if (extractYouTubeId(raw)) return { icon: '▶', label: 'يوتيوب', bg: '#7f1d1d' };
+        if (/facebook\.com|fb\.watch/.test(u)) return { icon: '📘', label: 'فيديو فيسبوك', bg: '#1e3a8a' };
+        if (/tiktok\.com/.test(u)) return { icon: '🎵', label: 'فيديو تيك توك', bg: '#18181b' };
+        if (/instagram\.com/.test(u)) return { icon: '📸', label: 'ريلز إنستغرام', bg: '#831843' };
+        return { icon: '🎬', label: 'فيديو / شرح', bg: 'var(--bg-muted)' };
+      }
+
       const getToolVisits = tool => Number(tool.visits ?? tool.clicks ?? 0);
 
       function copyToClipboard(text, msg = 'تم النسخ بنجاح') {
@@ -1466,8 +1482,8 @@
         if ([...state.tools, ...state.videos, ...state.trash].some(x => normalizeUrl(x.url) === n)) {
           showToast('هذا الرابط محفوظ مسبقاً في دليلك', 'warning'); return;
         }
-        if (extractYouTubeId(url)) {
-          state.videos.unshift({ id: safeId('', 'vid-'), url, title, note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() });
+        if (isVideoUrl(url)) {
+          state.videos.unshift({ id: safeId('', 'vid-'), url, title: title || getVideoPlatformMeta(url).label, note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() });
           saveVideos(); renderAll(); showToast('تم حفظ الشرح من المشاركة 🎬', 'success');
         } else {
           openToolModal(null);
@@ -1550,12 +1566,21 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
       }
 
       // -------------------- العارض الداخلي --------------------
+      function openExternalUrl(url) {
+        const safeUrl = ensureUrlProtocol(url);
+        if (!safeUrl) return;
+        const a = document.createElement('a');
+        a.href = safeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer external';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+
       function openToolLink(tool) {
         if (!tool) return;
-        if (state.settings.openExternalDefault) {
-          const safeUrl = ensureUrlProtocol(tool.url);
+        const safeUrl = ensureUrlProtocol(tool.url);
+        const blocksIframe = /(?:facebook\.com|fb\.watch|instagram\.com|tiktok\.com|youtube\.com|youtu\.be|twitter\.com|x\.com)/i.test(safeUrl);
+        if (state.settings.openExternalDefault || blocksIframe) {
           tool.visits = getToolVisits(tool) + 1; tool.lastVisited = Date.now(); saveTools();
-          window.open(safeUrl, '_blank', 'noopener,noreferrer');
+          openExternalUrl(safeUrl);
           return;
         }
         openInAppBrowser(tool);
@@ -1677,7 +1702,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
         };
         const banners = [];
         if (clipUrl) {
-          const yt = Boolean(extractYouTubeId(clipUrl));
+          const yt = isVideoUrl(clipUrl);
           banners.push(`<div class="banner banner-violet"><span class="truncate" dir="ltr">📋 ${escapeHtml(getHostname(clipUrl) || clipUrl)}</span><span class="flex gap-1-5 shrink-0"><button type="button" data-section="__clip_add" class="btn-primary" style="padding:0.35rem 0.7rem;font-size:0.75rem;">${yt ? 'حفظ كشرح' : 'إضافة كأداة'}</button><button type="button" data-section="__clip_no" class="btn-muted" style="padding:0.35rem 0.6rem;font-size:0.75rem;">✕</button></span></div>`);
         }
         const lastB = state.settings.lastBackup || 0, daysB = Math.floor((Date.now() - lastB) / 864e5);
@@ -2041,7 +2066,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
       function buildVideoCardHtml(v) {
         const ytId = extractYouTubeId(v.url), id = escapeHtml(v.id), safeUrl = escapeHtml(ensureUrlProtocol(v.url));
         const selected = state.selectedIds.has(v.id);
-        const thumb = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />` : `<span style="font-size:2.5rem;">🔗</span>`;
+        const pm = getVideoPlatformMeta(v.url); const thumb = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />` : `<div style="width:100%;height:100%;background:${pm.bg};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.25rem;"><span style="font-size:2rem;">${pm.icon}</span><span style="font-size:0.75rem;font-weight:700;">${pm.label}</span></div>`;
         return `<article data-item-id="${id}" class="card ${selected ? 'is-selected' : ''}" style="padding:0;gap:0;overflow:hidden;position:relative;${v.watched ? 'opacity:0.72;' : ''}">
           ${state.selectMode ? `<span class="sel-check-badge" style="position:absolute;top:0.5rem;right:0.5rem;z-index:5;" aria-hidden="true">${selected ? '✓' : ''}</span>` : ''}
           <button type="button" data-action="vid-play" data-id="${id}" style="aspect-ratio:16/9;background:var(--bg-muted);display:flex;align-items:center;justify-content:center;width:100%;">${thumb}</button>
@@ -2072,7 +2097,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
       function buildVideoListRowHtml(v) {
         const ytId = extractYouTubeId(v.url), id = escapeHtml(v.id), safeUrl = escapeHtml(ensureUrlProtocol(v.url));
         const selected = state.selectedIds.has(v.id);
-        const thumb = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy" />` : `<span style="font-size:1.3rem;">🔗</span>`;
+        const pm = getVideoPlatformMeta(v.url); const thumb = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy" />` : `<div style="width:100%;height:100%;background:${pm.bg};color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;">${pm.icon}</div>`;
         return `<article data-item-id="${id}" class="list-row-compact ${selected ? 'is-selected' : ''}" style="${v.watched ? 'opacity:0.72;' : ''}">
           <div class="list-row-top">
             <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -2370,7 +2395,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
 
       function openVideoModal(title, url, start = 0) {
         const ytId = extractYouTubeId(url), safeUrl = ensureUrlProtocol(url);
-        if (!ytId) { window.open(safeUrl, '_blank', 'noopener,noreferrer'); return; }
+        if (!ytId) { openExternalUrl(safeUrl); return; }
         const direct = `https://www.youtube.com/watch?v=${ytId}${start > 0 ? '&t=' + start + 's' : ''}`;
         if (location.protocol === 'file:') { window.open(direct, '_blank', 'noopener,noreferrer'); return; }
         els.videoModalTitle.textContent = title || 'شرح الفيديو'; els.videoExternalLink.href = direct;
@@ -3172,7 +3197,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
           doc.querySelectorAll('a[href]').forEach(a => {
             const href = a.getAttribute('href') || ''; if (!/^https?:/i.test(href)) return;
             const n = normalizeUrl(href); if (!n || seen.has(n)) return; seen.add(n);
-            if (extractYouTubeId(href)) { state.videos.unshift({ id: safeId('', 'vid-'), url: href, title: str(a.textContent, 200), note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); }
+            if (isVideoUrl(href)) { state.videos.unshift({ id: safeId('', 'vid-'), url: href, title: str(a.textContent, 200) || getVideoPlatformMeta(href).label, note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); }
             else {
               if (!state.categories.includes(UNCAT)) state.categories.push(UNCAT);
               state.tools.unshift(sanitizeTool({ url: href, name: str(a.textContent, 200), category: UNCAT }));
@@ -3191,7 +3216,7 @@ h2{font-size:1.15rem;color:#38bdf8;border-right:4px solid #6366f1;padding-right:
           tokens.forEach(t => {
             const n = normalizeUrl(t); if (!n || seen.has(n)) return; seen.add(n);
             const url = ensureUrlProtocol(t);
-            if (extractYouTubeId(url)) { state.videos.unshift({ id: safeId('', 'vid-'), url, title: '', note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); vc++; }
+            if (isVideoUrl(url)) { state.videos.unshift({ id: safeId('', 'vid-'), url, title: extractYouTubeId(url) ? '' : getVideoPlatformMeta(url).label, note: '', watched: false, category: '', extraCats: [], createdAt: Date.now() }); vc++; }
             else {
               if (!state.categories.includes(UNCAT)) state.categories.push(UNCAT);
               const host = getHostname(url).replace(/^www\./, '');
