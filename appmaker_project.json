@@ -3,7 +3,7 @@
   "name": "مرجعي الشامل",
   "packageId": "com.appmaker.mrjayalsha7",
   "versionCode": 1,
-  "versionName": "1.0.3",
+  "versionName": "1.0.4",
   "type": "ويب",
   "orientation": "portrait",
   "fullscreen": false,
@@ -38,5 +38,5 @@
     "foregroundService": false,
     "biometric": false
   },
-  "updatedAt": "2026-12-10T20:14:24.803Z"
+  "updatedAt": "2026-12-10T20:48:01.169Z"
 }
